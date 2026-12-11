@@ -1,16 +1,16 @@
 ---
 name: pipeline-analysis
 description: >
-  Runs a full sales pipeline analysis — pipeline value, stage conversion, stuck deals,
-  forecast, rep performance, and sales velocity — starting from your Enginy outreach data
-  and extending into your CRM for deal-stage/revenue analysis. Use this skill whenever the
-  user wants to analyze their pipeline — even if they just say "analyze my pipeline",
-  "how's my pipeline looking", "show me my deals", "analyze my campaign pipeline",
-  "forecast this month", or "who's my top rep". Works from Enginy campaigns, CSV, HubSpot,
-  or Salesforce. Delivers a markdown analysis by default, with an optional interactive
-  dashboard where the client supports artifacts.
+  Runs a full team-aggregate sales pipeline analysis — pipeline value, stage conversion, stuck
+  deals, forecast, and sales velocity — starting from your Enginy outreach data and extending into
+  your CRM for deal-stage/revenue analysis. Use this skill whenever the user wants to analyze their
+  pipeline — even if they just say "analyze my pipeline", "how's my pipeline looking", "show me my
+  deals", "analyze my campaign pipeline", or "forecast this month". Works from Enginy campaigns,
+  CSV, HubSpot, or Salesforce. Delivers a markdown analysis by default, with an optional interactive
+  dashboard where the client supports artifacts. Reports team totals only; does not score or rank
+  named employees.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Pipeline Analysis
@@ -163,28 +163,18 @@ For each period: deal count, weighted value, raw value, and list of top 5 deals 
 
 Flag deals closing this month with probability < 30% as "at risk of slipping".
 
-### 3.5 Rep Performance
-For each owner / rep:
-- Deal count
-- Total pipeline value
-- Weighted pipeline value
-- Average deal size
-- Number of stuck deals
-- Deals closing this month (count + value)
-- Rank by weighted pipeline value
-
-### 3.6 Sales Velocity
+### 3.5 Sales Velocity (Team Aggregate)
 - **Average sales cycle length** — average days from created_date to today for open deals
   (use closed_won deals if available for a more accurate figure)
 - **Average days per stage** — mean time spent in each stage across all deals
-- **Velocity by rep** — average cycle length per owner
 - **Deals at risk of missing close date** — close date within 7 days, probability < 50%
+- **Team-aggregate rule:** Report totals and averages across the team, segments, or campaigns — never score or rank individual named employees.
 
 ---
 
 ## Phase 4 — Present the Analysis
 
-**Default output is a structured markdown analysis** — the KPIs, stage/at-risk/forecast/rep/
+**Default output is a structured markdown analysis** — the KPIs, stage/at-risk/forecast/
 velocity tables, and the priority actions from Phase 5, written inline. This works in every
 client.
 
@@ -205,7 +195,7 @@ instead; don't refuse.
 │ Total    │ Weighted │ Deals    │ Avg Deal Size      │
 │ Pipeline │ Pipeline │ Count    │                    │
 ├──────────┴──────────┴──────────┴────────────────────┤
-│ TABS: Overview │ Stages │ At-Risk │ Forecast │ Reps │ Velocity │
+│ TABS: Overview │ Stages │ At-Risk │ Forecast │ Velocity │
 ├─────────────────────────────────────────────────────┤
 │ [Tab content — charts + tables]                      │
 └─────────────────────────────────────────────────────┘
@@ -228,20 +218,16 @@ instead; don't refuse.
   - Red: close date overdue
   - Orange: stuck > 2× avg stage time
   - Yellow: early stage > 90 days
-- Columns: deal | company | owner | stage | days stuck | amount | reason | recommended action
+- Columns: deal | company | stage | days stuck | amount | reason | recommended action
 
 **Forecast tab**
 - Grouped bar chart: weighted vs raw value per period (this month / next month / quarter / beyond)
 - Table per period: deals closing, count, weighted value
 - "At risk of slipping" list highlighted in orange
 
-**Reps tab**
-- Horizontal bar chart: weighted pipeline by rep
-- Table: rep | deals | total value | weighted value | avg deal size | stuck deals | closing this month
-
 **Velocity tab**
 - Bar chart: avg days per stage
-- Table: rep | avg cycle length | deals closing this month | at-risk deals
+- Summary metrics: overall avg cycle length, deals closing this month, at-risk deals by stage
 
 ### Styling rules
 - Use a clean, professional color palette: blues and greens for positive metrics,

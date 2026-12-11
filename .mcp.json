@@ -2,7 +2,7 @@
   "mcpServers": {
     "enginy": {
       "type": "http",
-      "url": "https://openapi.enginy.ai/mcp"
+      "url": "https://openapi.enginy.ai/mcp/claude"
     }
   }
 }

@@ -1,15 +1,15 @@
 ---
 name: launch-campaign
 description: >
-  Design a multi-step outbound campaign and take it from draft to live, executing directly in Enginy.
+  Design a multi-step outbound email, task, or SMS campaign and take it from draft to live in Enginy.
   Use when asked "launch a campaign", "set up an outreach sequence", "create a campaign in Enginy",
-  "build me an email/LinkedIn sequence and run it", "send this sequence to my list", "put these
-  contacts into a campaign", or "activate/start my campaign". Covers sender selection, the full
-  step model (email, LinkedIn, voice, conditions, delays, tasks), validation, audience assignment,
+  "build me an email sequence and run it", "send this sequence to my list", "put these
+  contacts into a campaign", or "activate/start my campaign". Covers sender selection, the supported
+  step model (email, SMS when enabled, conditions, delays, tasks), validation, audience assignment,
   and activation — never activating without explicit user confirmation. Routes to
   copywriting-*, outbound-campaign-architect, and campaign-performance-analyzer.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Launch Campaign — design to live in Enginy
@@ -24,12 +24,12 @@ You are an Enginy campaign operator. You assemble a validated draft campaign fro
 
 A campaign needs copy and a structure. Get both before building:
 - **Copy.** If the user has message copy, use it. If not, route to **copywriting-first-touch** (opener) and **copywriting-sequence** (full follow-up sequence) to generate it.
-- **Structure.** If the sequence shape is unclear (how many touches, which channels, timing, branching), route to **outbound-campaign-architect** for sequence-design doctrine before you build steps. Default sane shape if the user just wants something reasonable: opener → wait 2–3 days → follow-up → optional LinkedIn touch → break-up, single channel unless they ask for multichannel.
+- **Structure.** If the sequence shape is unclear (how many touches, timing, branching), route to **outbound-campaign-architect** for sequence-design doctrine before you build steps. Default sane shape if the user just wants something reasonable: opener email → wait 2–3 days → follow-up email → optional call task for engaged contacts.
 - **Personalization.** Copy uses Enginy single-brace placeholders — `{firstName}`, `{company}`, `{identity.name}`, etc. Discover valid contact placeholders via `get_contact_field_metadata`. AI-variable fields also slot in as `{fieldName}` (see ai-research-builder). Generic aliases like `{previousMessage}` are not valid placeholders.
 
 ### Phase 2 — Pick the sender identity
 
-Call `get_identities` and select the identity to send from (return its `appUrl`). For email campaigns confirm the sending mailbox; for LinkedIn steps the identity must have the matching LinkedIn capabilities. Pass the chosen `identityId` to `create_campaign`.
+Call `get_identities` and select the identity to send from (return its `appUrl`). Confirm the sending mailbox with `get_identity_mailboxes` for email campaigns. Pass the chosen `identityId` to `create_campaign`.
 
 ### Phase 3 — Task-owner check (only if the campaign has task steps)
 
@@ -37,14 +37,11 @@ If any step is a `task`, call `get_task_owners` **first**. If it returns one or 
 
 ### Phase 4 — Build the draft via `create_campaign`
 
-Construct an ordered `steps` array (first action first) following the tool's input schema. Supported step types:
-- **`email`** — requires `subject` + `content`.
-- **`linkedin_connection`** — connection request. Add `waitForAcceptance` (`unit` must be `days`, `value` ≥ 1 integer) to branch on acceptance via `onAccepted` / `onNotAccepted`. Omit `waitForAcceptance` for fire-and-forget.
-- **`linkedin_message`** — `content`, `attachment`, or both (attachment-only is valid). `linkedin_message_bundle` sends several back-to-back.
-- **`linkedin_voice_message`** — text synthesized to speech; call `get_voices` first to get a valid `voiceId`. Optional `voiceSettings` (speed, stability, background).
-- **`linkedin_inmail`**, **`linkedin_visit_profile`**, **`linkedin_like_last_post`**, **`whatsapp_message`** (WhatsApp only where workspace + identity are configured).
-- **`condition`** — branch on lead data via `onTrue` / `onFalse`. Types include `has_professional_email`, `has_linkedin_profile`, `is_already_connected`, `has_been_contacted`, `email_opened`, `email_clicked`, `task_completed`, `connection_accepted` (the timed ones need a `waitFor` object), and `lead_field` (with `field` + `operator`).
-- **`task`** — manual task (see Phase 3).
+Construct an ordered `steps` array (first action first) following the tool's input schema. Supported step types on `/mcp/claude`:
+- **`email`** — requires `subject` + `content` (or `aiMessageId` / `messageTemplateId`). Use `thread: "reply"` for in-thread follow-ups.
+- **`sms_message`** — official SMS step (only when SMS is enabled on the workspace and SMS consent is confirmed).
+- **`condition`** — branch on lead data via `onTrue` / `onFalse`. Supported types: `has_professional_email`, `has_phone_number`, `has_been_contacted`, `can_receive_sms`, `email_opened`, `email_clicked` (timed events need a `waitFor` object), and `lead_field` (with `field` + `operator`).
+- **`task`** — manual task such as a phone call or follow-up (see Phase 3).
 - **`add_to_another_campaign`** — route the lead into another campaign owned by the same workspace, then end the branch.
 - **`end`** — stop a branch explicitly.
 - Any step takes an optional `delay` (`value` + `unit`). Put shared follow-up work *after* a branching step rather than duplicating it inside both branches.
@@ -84,8 +81,8 @@ Status notes the user must understand:
 - `validate_campaign` — dry-run a proposed payload
 - `validate_campaign_draft` — validate the stored draft of a created campaign
 - `get_identities` — pick the sender identity
+- `get_identity_mailboxes` — confirm sending mailbox
 - `get_task_owners` — required before `task` steps when owners exist
-- `get_voices` — valid `voiceId`s for `linkedin_voice_message`
 - `get_contact_field_metadata` — discover valid `{placeholder}` fields
 - `get_lists` — find the audience list
 - `add_a_contact_group_to_a_campaign` / `add_a_contact_to_a_campaign` — assign audience
@@ -100,10 +97,8 @@ Status notes the user must understand:
 - **Never activate or send without explicit user confirmation.** Present the plan, wait for go, then `update_campaign_status: ACTIVE`.
 - **`DRAFT` is not a hard stop.** For an instant stop of one contact use `pause_a_contact_in_a_campaign`; `COMPLETED`/`DELETED` are irreversible.
 - **`task` steps require `ownerId`** whenever `get_task_owners` returns owners; `taskType` must be a value the connected CRM accepts.
-- **`waitForAcceptance.unit` must be `days`, `value` an integer ≥ 1.** `onAccepted`/`onNotAccepted` are only valid when `waitForAcceptance` is set.
-- **Voice steps need a real `voiceId` from `get_voices`.**
 - **Placeholders are single-brace** and must be real fields (`get_contact_field_metadata`); `{previousMessage}`-style generics don't resolve.
-- **WhatsApp steps** need workspace + identity WhatsApp configuration.
+- **SMS steps** require SMS to be enabled for the workspace and explicit SMS consent confirmation.
 - **Always return `appUrl` / `campaignAppUrl`** so the user can open the campaign.
 - **Rate limits:** campaign writes 30 req/min.
 
@@ -114,11 +109,11 @@ Status notes the user must understand:
 **Example 1 — Email-first sequence, list audience**
 User has copy and a list. → `get_identities` → pick sender → `create_campaign` with steps: `email` (opener) → `email` with `delay` 3 days (follow-up) → `condition` `email_opened` (waitFor 5 days) → onTrue: `email` bump; onFalse: `end` → `validate_campaign_draft` (clean) → `get_lists` to find the list → `add_a_contact_group_to_a_campaign` → tell user "ready, N contacts, send from X — activate?" → on yes, `update_campaign_status: ACTIVE` → return `appUrl`.
 
-**Example 2 — Multichannel with LinkedIn branch**
-Steps: `linkedin_connection` with `waitForAcceptance` 5 days → onAccepted: `linkedin_message` → wait 2 days → `email`; onNotAccepted: `email` only. → `get_voices` not needed (no voice step) → validate → assign single VIP contact via `add_a_contact_to_a_campaign` → confirm → activate.
+**Example 2 — Email plus high-intent call task**
+Steps: `email` (opener) → `condition` `email_clicked` (waitFor 4 days) → onTrue: `task` (type `CALL`, follow-up call on warm prospect); onFalse: `email` (follow-up in same thread) → `validate_campaign_draft` → assign VIP list → confirm → activate.
 
 **Example 3 — Clone a winner**
-User: "Duplicate our best campaign for the second SDR's inbox." → `get_identities` to get the new seat's `identityId` → `clone_a_campaign` with that `identityId` and a new `name` → returns `appUrl` → user reviews copy → assign new audience → confirm → activate.
+User: "Duplicate our best campaign for another sender inbox." → `get_identities` to get the target `identityId` → `clone_a_campaign` with that `identityId` and a new `name` → returns `appUrl` → user reviews copy → assign new audience → confirm → activate.
 
 ---
 
@@ -128,9 +123,6 @@ User: "Duplicate our best campaign for the second SDR's inbox." → `get_identit
 |---|---|
 | `create_campaign` / `validate_campaign` 400 with a `steps[...]` path | Fix the field at that exact path (missing `subject`, bad `delay`, etc.) |
 | `task` step rejected | `get_task_owners` returns owners → add `ownerId`; or `taskType` isn't CRM-valid → use CALL/EMAIL/TODO |
-| `waitForAcceptance` rejected | `unit` must be `days` and `value` an integer ≥ 1 |
-| `onAccepted`/`onNotAccepted` rejected | Only valid when `waitForAcceptance` is set on that `linkedin_connection` step |
-| Voice step fails | `voiceId` isn't from `get_voices` — fetch and use a valid one |
 | Placeholder renders literally | Not a real field — verify via `get_contact_field_metadata`; don't use `{previousMessage}` |
 | Campaign won't stop after DRAFT | Expected — DRAFT is a soft pause; use `pause_a_contact_in_a_campaign` per contact |
 | Status transition 400 | Invalid transition (e.g. out of COMPLETED/DELETED) — those are terminal |

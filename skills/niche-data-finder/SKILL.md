@@ -99,7 +99,7 @@ Once the user has pulled raw records (names, domains, LinkedIn URLs) from the re
 
 1. Create a destination list with `create_a_list` (type `CONTACTS` or `COMPANIES` matching what was harvested).
 2. Load the harvested records with `bulk_create_companies` (company-level sources) and/or `bulk_create_contacts` (individual-level sources), up to 100 records per call, tagging each item with the destination `listId`. Return the `appUrl` for each created record/list to the user.
-3. Fill data gaps with enrichment: call `start_an_actions_run` with the relevant action kind (e.g. `ENRICH_WITH_EMAIL`, `ENRICH_WITH_PHONE`, `SCRAPE_COMPANY_FROM_LINKEDIN`, `COMPANY_LINKEDIN_FROM_NAME`) targeted at the new list, and poll `get_actions_run_status`. **Before running any enrichment action, check `get_credit_pricing` and `get_credit_balance` and confirm the run with the user** — these are credit-consuming.
+3. Fill data gaps with enrichment: call `start_an_actions_run` with the relevant action kind (e.g. `ENRICH_WITH_EMAIL`, `ENRICH_WITH_PHONE`, `ENRICH_COMPANY_WITH_STORELEADS`, `FILL_COMPANY_WITH_SMART_FIELDS`) targeted at the new list, and poll `get_actions_run_status`. **Before running any enrichment action, check `get_credit_pricing` and `get_credit_balance` and confirm the run with the user** — these are credit-consuming.
 4. Once the list is enriched, route it to **build-targeted-lead-list** (to layer in additional AI Finder filtering or merge with an existing search) or **enrich-and-score-lead** (to score and prioritize the harvested records before outreach).
 
 ---
@@ -108,7 +108,7 @@ Once the user has pulled raw records (names, domains, LinkedIn URLs) from the re
 
 - `create_a_list` — create the destination list for harvested records
 - `bulk_create_companies` / `bulk_create_contacts` — load harvested records into Enginy (up to 100 per call)
-- `start_an_actions_run` — enrich gaps in harvested records (e.g. `ENRICH_WITH_EMAIL`, `ENRICH_WITH_PHONE`, `SCRAPE_COMPANY_FROM_LINKEDIN`, `COMPANY_LINKEDIN_FROM_NAME`)
+- `start_an_actions_run` — enrich gaps in harvested records (e.g. `ENRICH_WITH_EMAIL`, `ENRICH_WITH_PHONE`, `ENRICH_COMPANY_WITH_STORELEADS`)
 - `get_actions_run_status` — poll enrichment progress
 - `get_credit_pricing` / `get_credit_balance` — check cost and balance before any enrichment run
 
@@ -126,10 +126,10 @@ Once the user has pulled raw records (names, domains, LinkedIn URLs) from the re
 ## Examples
 
 **Example 1 — Vertical directory to enriched list**
-User sells to ISO-27001-certified companies → Phase 2 surfaces a certification registry as a top source → user extracts 200 company names/domains → `create_a_list` (COMPANIES) → `bulk_create_companies` loads them → `start_an_actions_run` with `COMPANY_LINKEDIN_FROM_NAME` fills in LinkedIn URLs (credit-confirmed first) → hand off to build-targeted-lead-list to layer in contact-level filtering.
+User sells to ISO-27001-certified companies → Phase 2 surfaces a certification registry as a top source → user extracts 200 company names/domains → `create_a_list` (COMPANIES) → `bulk_create_companies` loads them → hand off to `build-targeted-lead-list` to discover decision-makers via AI Finder and enrich verified emails (`ENRICH_WITH_EMAIL`, credit-confirmed first).
 
 **Example 2 — Funding database to contact enrichment**
-User wants recently-funded fintechs → source is a funding database → harvested company list loaded via `bulk_create_companies` → `SEARCH_LEADS_FROM_LINKEDIN_COMPANY`-style contact discovery happens downstream in build-targeted-lead-list once companies are in Enginy.
+User wants recently-funded fintechs → source is a funding database → harvested company list loaded via `bulk_create_companies` → contact discovery happens downstream in `build-targeted-lead-list` once companies are in Enginy.
 
 **Example 3 — No web search available**
 Host has no web search → tell the user Phase 2 can't run source discovery, and ask them to paste candidate source names/URLs they already have in mind so Phase 3 evaluation can still proceed.

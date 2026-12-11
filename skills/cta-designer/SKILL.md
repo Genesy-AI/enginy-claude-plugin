@@ -174,7 +174,7 @@ enrichment data, AI variables) instead of asking the user to describe them from 
 Use whatever's already on the record to sharpen the Insight/Trigger-Based CTA.
 
 **Landing the CTA in a campaign:** once a CTA is finalized, it lands inside a campaign
-step — an `email` or `linkedin_message` step's `content` (the CTA is usually the last
+step — an `email` step's `content` (the CTA is usually the last
 line). Personalization uses Enginy's single-brace placeholder syntax (`{firstName}`,
 `{company}`, etc.) — never double-brace or other templating syntax.
 - To build a brand-new campaign around this CTA: route to `create_campaign` directly, or

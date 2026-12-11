@@ -64,7 +64,7 @@ What type of GTM move is this — and what in Enginy actually runs it?
 
 | Category | Examples | Executes via (Enginy) |
 |---|---|---|
-| **Outbound campaign** | Cold sequence, LinkedIn campaign, signal-based outreach | **build-targeted-lead-list** (source/enrich the list) → **launch-campaign** (send); copy from **copywriting-sequence** / **copywriting-first-touch** / **copywriting-follow-up** / **linkedin-sequence**; CTAs from **cta-designer** |
+| **Outbound campaign** | Cold sequence, email campaign, signal-based outreach | **build-targeted-lead-list** (source/enrich the list) → **launch-campaign** (send); copy from **copywriting-sequence** / **copywriting-first-touch** / **copywriting-follow-up**; CTAs from **cta-designer** |
 | **Inbound play** | Content angle, SEO cluster, lead magnet, webinar | Largely outside Enginy MCP scope (content/SEO production); once inbound leads land, route them into Enginy via **build-targeted-lead-list** or direct import, then **enrich-and-score-lead** to prioritize |
 | **Product-led** | Trial flow, activation hook, viral loop, PQL motion | Outside Enginy MCP scope for the in-product mechanics; once a PQL signal exists, track and act on it via **signal-prospector** |
 | **Partnership / co-GTM** | Integration, co-marketing, channel play | **competitor-finder** / **market-research-edp** for positioning research; partner/prospect contact lists via **build-targeted-lead-list** |
@@ -306,8 +306,8 @@ Apply these throughout the analysis — they are the difference between
 useful GTM thinking and generic advice:
 
 **Specificity over generality**
-"Run a LinkedIn campaign targeting VP Sales" is useless.
-"Run a 3-message LinkedIn DM sequence to VP Sales at Series B SaaS companies
+"Run an outbound campaign targeting VP Sales" is useless.
+"Run a 2-email sequence with a follow-up call task to VP Sales at Series B SaaS companies
 who posted about hiring in the last 30 days, sourced via build-targeted-lead-list
 and sent through launch-campaign" is a plan.
 
@@ -347,7 +347,7 @@ This skill is a coaching/strategy layer — it does not call Enginy tools direct
 ## Examples
 
 **Example 1 — Outbound campaign idea**
-User: "I want to run a signal-based LinkedIn sequence for VPs of Sales who just raised funding." → Category: Outbound campaign → Enginy path: build-targeted-lead-list (source via `CRUNCHBASE_COMPANIES`/`THEIRSTACK_JOBS`) → launch-campaign (send) → linkedin-sequence (copy) → full analysis with challenge, expansion, and execution blueprint naming each skill.
+User: "I want to run a signal-based outbound sequence for VPs of Sales who just raised funding." → Category: Outbound campaign → Enginy path: build-targeted-lead-list (source via `CRUNCHBASE_COMPANIES`/`THEIRSTACK_JOBS`) → copywriting-sequence (copy) → launch-campaign (send) → full analysis with challenge, expansion, and execution blueprint naming each skill.
 
 **Example 2 — Workflow automation idea**
 User: "I want to auto-enrich every new lead and route hot ones to reps." → Category: Workflow/automation → Enginy path: enrich-and-score-lead for the enrichment + scoring logic, wired to the user's automation platform via Enginy webhooks (`create_webhook_subscription`) and the REST API → blueprint calls out the credit cost of the enrichment step explicitly.

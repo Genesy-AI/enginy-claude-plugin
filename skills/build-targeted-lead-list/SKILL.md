@@ -38,25 +38,20 @@ Establish the target before touching any tool:
   - Company hiring a specific role (reveals where they're investing → the pain you solve).
   - Technology adopted/dropped (stack-evaluation moment; good for displacement).
   - M&A (consolidation, new decision-makers) → 1–3 months post-announcement.
-  - Contact changed jobs / engaged on relevant LinkedIn topics.
 
-**If no ICP exists** or the criteria are vague ("tech startups", "companies that need leads"), stop and route to **icp-definer** to produce a narrow, scored, reachability-validated ICP first. icp-definer may already hand you a validated `previewId` — if so, skip to Phase 4 and reuse it.
+**If no ICP exists** or the criteria are vague ("tech startups", "companies that need leads"), stop and route to **icp-definer** to produce a narrow, scored, reachability-validated ICP first. icp-definer may already hand you a validated `previewId` — if so, skip to Phase 3 and reuse it.
 
 ### Phase 2 — Pick the provider (or let Enginy auto-route)
 
 `preview_an_ai_finder_search` accepts a natural-language `text` query and an optional `provider`. Omit `provider` (or pass `AUTO`) to let Enginy route to the best source. Force one when the query demands a specific database:
-- `LINKEDIN` — LinkedIn Sales Nav; AI infers contacts vs. companies from the query.
+- `COMPANY_DATABASE` / `CONTACT_DATABASE` — Enginy's B2B company and contact databases (when enabled on the workspace).
 - `CRM_CONTACTS` / `CRM_COMPANIES` — the workspace's connected CRM (422 if none configured).
 - `STORELEADS` — ecommerce / DTC / Shopify brands.
 - `CRUNCHBASE_COMPANIES` / `CRUNCHBASE_CONTACTS` / `CRUNCHBASE_INVESTORS`.
 - `THEIRSTACK_TECHNOLOGY` (companies on a given stack) / `THEIRSTACK_JOBS` (companies hiring given roles).
 - `GOOGLE_MAPS` — local businesses.
 
-### Phase 3 — Identity scope (LinkedIn only, when needed)
-
-Only when the search must run through a specific LinkedIn seat (e.g. "import my 2nd-degree connections", or the user named an account to source through): call `get_identities` with `linkedinSearchEnabled=true` to list eligible identities (Sales Navigator + valid credentials), then pass that `identityId` with `provider: LINKEDIN` on the preview. For generic sourcing, omit `identityId` — Enginy auto-picks a seat. If no identity is `linkedinSearchEnabled`, tell the user to connect a Sales Nav seat (https://docs.enginy.ai) and offer a non-LinkedIn provider meanwhile.
-
-### Phase 4 — Create the destination list
+### Phase 3 — Create the destination list
 
 Call `create_a_list` with `type: CONTACTS` or `type: COMPANIES` — **the list type must match the preview's entity** (contact list for contact previews, company list for company previews) or the import returns 422. Give it a descriptive name tied to the ICP/signal. Return the list's `appUrl` to the user. (Or reuse an existing empty list found via `get_lists`.)
 
@@ -116,7 +111,6 @@ When the user wants records already in the workspace, skip AI Finder:
 - `import_a_list_from_ai_finder` — one-shot search + import when no preview exists
 - `create_a_list` — create the CONTACTS/COMPANIES destination list
 - `get_lists` — find an existing/destination list
-- `get_identities` (`linkedinSearchEnabled=true`) — eligible LinkedIn seats for identity-scoped search
 - `search_contacts_with_advanced_filters` / `search_companies_with_advanced_filters` — query existing data; fetch imported records by `actionsId`
 - `get_contact_field_metadata` / `get_company_field_metadata` — discover valid filter/placeholder field IDs
 - `start_an_actions_run` — enrich/verify emails & phones on the list
@@ -133,7 +127,6 @@ When the user wants records already in the workspace, skip AI Finder:
 - **Previews expire after 24h.** Re-run the search if a stale `previewId` 404s.
 - **Rate limits:** preview/refine/import at 10 req/min; fetch at 100 req/min. Don't loop the refine faster than that.
 - **Query/feedback text capped at 1–2000 chars.**
-- **LinkedIn identity-scoped search needs `linkedinSearchEnabled: true`** — a Sales Nav seat with valid credentials.
 - **Always surface `appUrl` fields** (list, imported records) so the user can open them directly.
 - **Prefer paginated, explicit-ID reads** over broad unbounded lookups.
 
@@ -142,7 +135,7 @@ When the user wants records already in the workspace, skip AI Finder:
 ## Examples
 
 **Example 1 — Signal-driven contact list**
-User: "Build me a list of Heads of Sales at Series B SaaS companies in the US that raised in the last 90 days." → confirm contacts + criteria → `create_a_list` (CONTACTS) → `preview_an_ai_finder_search` (auto-route, or LINKEDIN) with the full query → `fetch_results_from_an_ai_finder_preview` shows ~9,000 (too broad) → `refine_an_ai_finder_preview` "only companies that announced funding in the last 90 days" → new preview ~1,400, samples fit → user approves → `import_an_ai_finder_preview` (listId, maxCount 1500) → poll status → offer email enrichment (quote credits, confirm) → route to launch-campaign.
+User: "Build me a list of Heads of Sales at Series B SaaS companies in the US that raised in the last 90 days." → confirm contacts + criteria → `create_a_list` (CONTACTS) → `preview_an_ai_finder_search` (auto-route or `CONTACT_DATABASE`) with the full query → `fetch_results_from_an_ai_finder_preview` shows ~9,000 (too broad) → `refine_an_ai_finder_preview` "only companies that announced funding in the last 90 days" → new preview ~1,400, samples fit → user approves → `import_an_ai_finder_preview` (listId, maxCount 1500) → poll status → offer email enrichment (quote credits, confirm) → route to launch-campaign.
 
 **Example 2 — Too narrow, then right-sized**
 User: "Find Series A fintech founders in NYC using Plaid." → preview returns 11 → too narrow → `refine` "drop the location constraint" → ~520, samples check out → import → done.
@@ -163,7 +156,6 @@ User: "Which of my existing contacts are VP-level in fintech and have no verifie
 | Import/preview 404 | `previewId` or `listId` invalid, or preview expired (24h TTL) — re-run the search |
 | `preview` with a CRM provider returns 422 | No CRM configured for the workspace — use a different provider |
 | `search_*` returns 400 listing offending keys | An `include`/`exclude` key isn't a real field — check `get_*_field_metadata` |
-| No `linkedinSearchEnabled` identity | Connect a Sales Nav seat (https://docs.enginy.ai); use a non-LinkedIn provider meanwhile |
 | Enrichment run stuck at PROCESSING with old `lastUpdatedAt` | Likely worker backlog, not active progress — keep polling `get_actions_run_status`, don't re-trigger |
 | Insufficient credits | `spendableCredits` < cost — tell the user the shortfall; don't start the run |
 

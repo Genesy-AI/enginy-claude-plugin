@@ -84,7 +84,7 @@ Run the Human Writing Test on the result, then **show the draft to the user and 
 
 Do not send anything until the user explicitly approves (e.g. "send it", "yes, go ahead").
 
-- **If the conversation lives in Enginy** and the user confirms: resolve the `senderIdentityId` (via `get_identities` if not already known), then `send_inbox_message` with `contactId`, `senderIdentityId`, `message`, and `type` (`EMAIL` or `LINKEDIN`).
+- **If the conversation lives in Enginy** and the user confirms: resolve the `senderIdentityId` (via `get_identities` if not already known), then `send_inbox_message` with `contactId`, `senderIdentityId`, `message`, and `type: "EMAIL"` (or omit `type`, which defaults to `EMAIL` on `/mcp/claude`).
 - **Otherwise**: output the finished draft for the user to paste into their own email client. Do not attempt to send through Enginy if the prospect isn't there.
 
 ### Phase 6 — Log commitments and protect the deal

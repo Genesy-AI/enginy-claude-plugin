@@ -19,18 +19,18 @@ Always return the `appUrl` fields from responses.
 
 ### Phase 1 — Inventory
 
-1. List sending identities with `get_identities` (paginate). Capture each identity's ID, name, and `appUrl`.
-2. For each identity, call `get_identity_mailboxes` to enumerate its configured mailboxes.
+1. List configured mailboxes by calling `get_identities` (paginate) and `get_identity_mailboxes` per sending identity (and `get_identity_mailbox_warmup` when mailbox warmup tools are enabled).
+2. List active and recent email campaigns with `get_campaigns` to map sending volume and bounce trends to mailboxes and domains.
 
-### Phase 2 — Pull per-identity health signals
+### Phase 2 — Pull campaign and mailbox deliverability signals
 
-1. Call `get_identity_performance_metrics` per identity (or with `identityIds`) over a meaningful window — default last 30 days, `granularity: day` to spot trends. Read the fields the response actually returns (e.g. sending volume and bounces where exposed). **The live response is the source of truth; do not assume a field exists if it is not present.**
-2. Look for the danger patterns: rising bounce rate over time, volume spikes (sudden ramp-ups burn reputation), and volume that exceeds safe per-inbox limits.
+1. For active/recent campaigns over the window (default last 30 days), pull `get_campaign_analytics`. Read bounce counts, sent volume, and open-rate trends from the live response — **do not assume a field exists if it is not present.**
+2. Call `get_conversations_analytics` over the same window to cross-check reply trends and check mailbox warmup status when available.
+3. Look for the danger patterns: rising bounce rate over time, volume spikes (sudden ramp-ups burn domain reputation), and daily volume that exceeds safe per-inbox limits. Keep the audit focused on **domain and mailbox infrastructure health** (not ranking named employees).
 
-### Phase 3 — Cross-check campaign-level signals
+### Phase 3 — Interpret bounce and open signals
 
-1. For campaigns tied to the identity, pull `get_campaign_analytics`. Read bounce counts and watch for open-rate collapse.
-2. Interpret carefully: a sharp open-rate drop *can* signal spam-foldering, but open tracking is pixel-based and unreliable — corroborate with bounce trends before concluding (see Important Notes). Rising bounces are the far more trustworthy signal.
+1. Interpret carefully: a sharp open-rate drop *can* signal spam-foldering, but open tracking is pixel-based and unreliable — corroborate with bounce trends before concluding (see Important Notes). Rising bounces are the far more trustworthy signal.
 
 ### Phase 4 — Verdict per mailbox
 
@@ -63,8 +63,9 @@ Recommend a re-run cadence (e.g. weekly, or before any volume increase). Be hone
 
 - `get_identities`
 - `get_identity_mailboxes`
-- `get_identity_performance_metrics`
+- `get_campaigns`
 - `get_campaign_analytics`
+- `get_conversations_analytics`
 - `list_blocklist_entries`
 - `get_credit_pricing`
 - `get_credit_balance`
@@ -77,7 +78,7 @@ Recommend a re-run cadence (e.g. weekly, or before any volume increase). Be hone
 
 ## Important Notes
 
-- **What Enginy can see:** bounce rates, sending volume/patterns per identity, and campaign-level bounce counts. Verdicts are built from these.
+- **What Enginy can see:** mailbox configuration, warmup status (when enabled), campaign-level bounce rates, and sending volume patterns. Verdicts are built from these.
 - **What Enginy cannot see:** inbox placement and spam-folder rate are **not directly observable** — no API tells you "this landed in spam." Infer risk from bounce trends and open-rate collapse together; never state spam placement as fact when you only have inference.
 - **Open rate is pixel-dependent** and unreliable. A crashing open rate is a *hint* of trouble, corroborate with bounces before acting. Blocked pixels can fake a low open rate on a perfectly healthy mailbox.
 - **Metric fields:** read only what the live response returns; do not invent bounce/reputation fields the schema doesn't expose.
@@ -90,10 +91,10 @@ Recommend a re-run cadence (e.g. weekly, or before any volume increase). Be hone
 ## Examples
 
 **1. "Are my mailboxes healthy? I'm about to scale up."**
-→ `get_identities` → `get_identity_mailboxes` per identity → `get_identity_performance_metrics` (30d, daily). Two of five mailboxes show bounce rates climbing past 5% and daily volume already at 45/inbox. Verdict: those two ❌ at-risk. Remediation: ramp down to 30/day, add fresh inboxes to scale instead of pushing volume. Do NOT increase load yet.
+→ `get_identities` → `get_identity_mailboxes` → `get_campaigns` + `get_campaign_analytics` (30d, daily). Campaigns on two sending mailboxes show bounce rates climbing past 5% and daily volume already at 45/inbox. Verdict: those two mailboxes ❌ at-risk. Remediation: ramp down to 30/day, add fresh inboxes to scale instead of pushing volume. Do NOT increase load yet.
 
 **2. "My open rate suddenly dropped, am I in spam?"**
-→ `get_campaign_analytics` shows opens down 60%; `get_identity_performance_metrics` shows bounces also rising. Honest verdict: strong inferential signal of deliverability trouble (not proof of spam-foldering, which Enginy can't observe directly). Recommend pausing sends on the affected identity (with confirmation), verifying the list via `VERIFY_LEAD_EMAIL`, and re-warming.
+→ `get_campaign_analytics` shows opens down 60% and bounces rising over the same period. Honest verdict: strong inferential signal of deliverability trouble (not proof of spam-foldering, which Enginy can't observe directly). Recommend pausing sends on the affected campaign (with confirmation), verifying the list via `VERIFY_LEAD_EMAIL`, and re-warming.
 
 **3. "Clean up before my next campaign."**
 → Check `list_blocklist_entries` for stale/bad domains, run `VERIFY_LEAD_EMAIL` on the target list after confirming cost via `get_credit_pricing`/`get_credit_balance`, then report which contacts should be dropped before launch.
@@ -104,8 +105,8 @@ Recommend a re-run cadence (e.g. weekly, or before any volume increase). Be hone
 
 | Symptom | Likely cause | What to do |
 |---|---|---|
-| `get_identity_performance_metrics` empty | No sends in the window, or wrong identityIds | Widen the date range; re-fetch IDs from `get_identities` |
-| Bounce field absent from response | Not exposed for that identity/plan | Report only what's present; fall back to campaign-level bounces |
+| `get_campaign_analytics` empty | No sends in the window, or wrong date range | Widen the date range; confirm active campaigns via `get_campaigns` |
+| Bounce field absent from response | Not exposed for that campaign/plan | Report only what's present from live responses |
 | Open rate low but bounces fine | Blocked tracking pixels, not spam | Don't flag at-risk on opens alone; trust bounce trend |
 | `VERIFY_LEAD_EMAIL` run won't start | Insufficient credits or no target contacts | Check `get_credit_balance` (`spendableCredits >= cost`); confirm the contact/list IDs exist |
 | Campaign still sending after DRAFT | DRAFT is a soft pause | Use `pause_a_contact_in_a_campaign` for immediate per-contact stop |

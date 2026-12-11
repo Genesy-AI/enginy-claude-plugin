@@ -34,15 +34,15 @@ signal coverage:
 | **Hiring / open roles** | `THEIRSTACK_JOBS` | "companies hiring [role] in [geo]" — sourced from job postings |
 | **Technology adoption / stack** | `THEIRSTACK_TECHNOLOGY` | "companies using [technology]" |
 | **Funding / investors / new funds** | `CRUNCHBASE_COMPANIES`, `CRUNCHBASE_INVESTORS` | "Series B SaaS companies funded recently" — recency precision depends on what Crunchbase surfaces |
-| **Job change (person moved roles)** | `LINKEDIN` | "Heads of Sales who changed jobs in the past 90 days" |
 | **Ecommerce platform / store growth** | `STORELEADS` | "Shopify DTC brands with growing traffic" |
 | **Local presence** | `GOOGLE_MAPS` | "dental clinics in Austin" |
+| **Firmographics & news signals** | `COMPANY_DATABASE`, `CONTACT_DATABASE` | Enginy B2B databases (when enabled on the workspace) |
 
 **Signals NOT natively expressible** (need external monitoring): press/news
-events, product launches, M&A, layoffs, leadership changes beyond job-change,
-website/intent/traffic-spike data, social activity. For these, monitor
-externally (web search — host-gated) and feed the resulting companies in via
-`bulk_create_companies`, then run decision-maker discovery on that list.
+events, product launches, M&A, layoffs, leadership changes, website/intent/
+traffic-spike data. For these, monitor externally (web search — host-gated)
+and feed the resulting companies in via `bulk_create_companies`, then run
+decision-maker discovery on that list.
 
 ## Instructions
 
@@ -53,10 +53,8 @@ externally (web search — host-gated) and feed the resulting companies in via
 
 ### Phase 2 — Source companies via AI Finder
 1. `preview_an_ai_finder_search` with a signal-oriented `text` query and the
-   right `provider` from the table (or `AUTO` to let it route). For an
-   identity-scoped LinkedIn search, first `get_identities` with
-   `linkedinSearchEnabled=true` and pass that `identityId` (LinkedIn provider
-   only). Returns a `previewId`; nothing is imported yet.
+   right `provider` from the table (or `AUTO` to let it route). Returns a
+   `previewId`; nothing is imported yet.
 2. `fetch_results_from_an_ai_finder_preview` (previewId) to inspect the actual
    matches. Show the user a sample.
 3. Refine with `refine_an_ai_finder_preview` (natural-language `feedback`, e.g.
@@ -76,14 +74,11 @@ externally (web search — host-gated) and feed the resulting companies in via
    into a company list). Then continue at Phase 4.
 
 ### Phase 4 — Find decision-makers at matching companies
-Two options:
-- **Per-company scrape:** `start_an_actions_run` →
-  `SEARCH_LEADS_FROM_LINKEDIN_COMPANY` against `companyGroupIds: [listId]`, with
-  `options.text` describing the role ("VP Sales and RevOps leaders"),
-  `maxLeadsToImport` (max 10), and a `destinationContactGroupId`. **Billable**
-  (pricing key `SCRAPE_LEAD_LINKEDIN`) — confirm spend first (Phase 5 rules).
-- **Contact-level AI Finder:** a `preview_an_ai_finder_search` contact query
-  scoped to those companies, then import to a contact list.
+Run a contact-level AI Finder search (`preview_an_ai_finder_search` with
+`CONTACT_DATABASE` or `AUTO`) scoped to the target company names/domains and
+buyer roles, review sample results, and import into a `CONTACTS` list via
+`import_an_ai_finder_preview` (or enrich existing contacts in the workspace
+via `start_an_actions_run` with `ENRICH_WITH_EMAIL` / `ENRICH_WITH_PHONE`).
 
 ### Phase 5 — Confirm spend before any billable run
 Before `start_an_actions_run` (and before large imports), call
@@ -106,29 +101,26 @@ automatic scheduling.
 ## Enginy MCP tools used
 
 preview_an_ai_finder_search, fetch_results_from_an_ai_finder_preview,
-refine_an_ai_finder_preview, get_identities, create_a_list,
-import_an_ai_finder_preview, get_companies, bulk_create_companies,
-get_credit_pricing, get_credit_balance, start_an_actions_run,
-get_actions_run_status, get_workflows, run_workflow
+refine_an_ai_finder_preview, create_a_list, import_an_ai_finder_preview,
+get_companies, bulk_create_companies, get_credit_pricing, get_credit_balance,
+start_an_actions_run, get_actions_run_status, get_workflows, run_workflow
 
 ## Important notes
 
 - **Only promise signals the schema supports.** Hiring, tech stack, funding,
-  job-change, ecommerce, and local are native (see the table). News, launches,
-  M&A, intent, and traffic are NOT — those require external monitoring +
+  ecommerce, local, and B2B database firmographics are native (see the table).
+  News, launches, M&A, intent, and traffic require external monitoring +
   `bulk_create_companies`. Say so plainly.
 - **No structured signal parameter exists.** Signals are natural-language
   phrasing routed to a provider. Query quality drives result quality.
 - **Funding recency is approximate.** Crunchbase natural-language queries return
   what Crunchbase surfaces; there is no guaranteed "funded in the last N days"
   filter — set expectations accordingly.
-- **Confirm before spend.** `SEARCH_LEADS_FROM_LINKEDIN_COMPANY` and imports are
-  billable. Always price and confirm.
+- **Confirm before spend.** Imports and enrichment actions are billable. Always
+  price and confirm.
 - **Import limits:** `maxCount` 100-2500 in increments of 100; list type must
   match the preview entity (company list for company previews, contact list for
   contact previews) or import returns 422.
-- **`maxLeadsToImport` caps at 10** per company for
-  `SEARCH_LEADS_FROM_LINKEDIN_COMPANY`.
 - **Previews live ~24h** and Crunchbase paging is capped (~10 pages) — inspect
   early, import before the TTL expires.
 - **Recurrence is manual** unless workspace workflows are enabled. Do not claim
@@ -140,9 +132,10 @@ get_actions_run_status, get_workflows, run_workflow
 **1. Hiring signal.** "Find companies hiring SDRs and get me their sales
 leaders." Preview `THEIRSTACK_JOBS` text "companies hiring SDRs or BDRs in the
 US, 50-500 employees", inspect, refine to exclude staffing agencies. Create a
-company list, import 500. Then `SEARCH_LEADS_FROM_LINKEDIN_COMPANY` for "VP Sales
-/ Head of Revenue" into a contact list (confirm credits). Route to
-`campaign-angle-finder` with "you're scaling your sales team" as the angle.
+company list, import 500. Then run a contact-level AI Finder search for "VP
+Sales / Head of Revenue" at those target companies into a contact list (confirm
+credits). Route to `campaign-angle-finder` with "you're scaling your sales team"
+as the angle.
 
 **2. Funding signal.** "Recently funded Series A/B fintechs." Preview
 `CRUNCHBASE_COMPANIES`, flag that recency is best-effort, import, find CFOs/Heads

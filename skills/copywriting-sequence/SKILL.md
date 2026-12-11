@@ -163,7 +163,7 @@ applies the tier's Email-3 move and ends with the breakup line.
 - One problem per email — no stacking
 - Short sentences — one line on mobile
 - Read-aloud test: must flow naturally in ~15 seconds
-- **The Human Writing Test (final gate on every email):** "Would a real salesperson send this exact message from their personal account, unedited?" If no, rewrite it before delivering
+- **The Human Writing Test (final gate on every email):** "Would a real salesperson send this exact email from their work inbox, unedited?" If no, rewrite it before delivering
 
 ### Email structure
 

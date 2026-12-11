@@ -109,7 +109,7 @@ Use this as your working knowledge of available and external triggers. Map them 
 | Company visited my website | Active awareness, near-purchase consideration | Re-engagement, bottom-of-funnel urgency | Route to **signal-prospector** — this is a workspace-level engagement signal, not a one-off search |
 | Engaged on specific LinkedIn topics | Problem awareness, active research | Top-of-funnel, thought leadership angle | Route to **signal-prospector** |
 | Custom signals (daily web content) | Any custom event trackable in public content | Niche signals, news, product launches | Route to **signal-prospector** to configure the custom signal |
-| Contact changed jobs | New mandate, desire to prove value in 90 days | Products that help new leaders move fast | Route to **signal-prospector**; for a one-off pull, phrase a `preview_an_ai_finder_search` LinkedIn query like "contacts who changed jobs to [target title] in the last 90 days" |
+| Contact changed jobs | New mandate, desire to prove value in 90 days | Products that help new leaders move fast | Route to **signal-prospector**; use `preview_an_ai_finder_search` with `CRUNCHBASE_CONTACTS` or `CONTACT_DATABASE` for recent executive appointments |
 | Competitor new connections | Competitor prospecting activity | Intercept before competitor closes the deal | Route to **signal-prospector** |
 | New hire joined the company | New decision-maker with fresh perspective | Products that new hires typically champion | Route to **signal-prospector** |
 | Technology change | Stack evolution, contract expiry, switching costs | Competitive displacement, integrations | Run `preview_an_ai_finder_search` with provider `THEIRSTACK_TECHNOLOGY` for companies using/adopting the relevant tool, or route to **signal-prospector** for ongoing monitoring |
@@ -167,7 +167,7 @@ User: "How do I catch pricing-page visits without conversion?" → Explain Engin
 | Problem | Fix |
 |---|---|
 | User wants a trigger tracked continuously, not a one-off pull | Route to **signal-prospector** |
-| `preview_an_ai_finder_search` provider returns 422 (no CRM configured, for CRM providers) | Fall back to a non-CRM provider (`THEIRSTACK_*`, `CRUNCHBASE_*`, `LINKEDIN`) relevant to the trigger |
+| `preview_an_ai_finder_search` provider returns 422 (no CRM configured, for CRM providers) | Fall back to a non-CRM provider (`THEIRSTACK_*`, `CRUNCHBASE_*`, `STORELEADS`, `COMPANY_DATABASE`) relevant to the trigger |
 | Trigger isn't in the native or external tables | Ask the user for the exact event and reason from first principles using the "why triggers work" framing, then suggest the closest matching provider or manual detection method |
 | "Why it matters" reads generic | Rewrite it tied to the specific ICP's stage, tools, or team size — never leave it applicable to "any company" |
 

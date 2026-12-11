@@ -188,7 +188,7 @@ won't message again, hope I didn't do something wrong!
 - Short sentences — one line on mobile
 - Tone: assured, direct, peer-to-peer — never apologetic
 - Read aloud test: 15 seconds, natural flow
-- **The Human Writing Test (final gate):** "Would a real salesperson send this exact message from their personal account, unedited?" If no, rewrite before delivering
+- **The Human Writing Test (final gate):** "Would a real salesperson send this exact email from their work inbox, unedited?" If no, rewrite before delivering
 
 ### New angle discipline
 Before writing, confirm: is this angle genuinely different from all previous emails?

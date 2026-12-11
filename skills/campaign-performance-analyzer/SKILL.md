@@ -33,7 +33,7 @@ Always return the `appUrl` fields from responses so the user can click straight 
 
 1. Build a comparison table: volume, reply rate, positive/tagged outcomes per campaign.
 2. Identify the top performer and the deltas.
-3. Read each campaign's structure with `get_a_single_campaign` (simplified sequence + settings) to explain **what differs** — channel mix (LinkedIn vs email vs call), number of steps, step timing. Tie structural differences to the outcome deltas ("the 7.2% campaign is 3-step LinkedIn+Email; the 1.3% one is 4-step email-only").
+3. Read each campaign's structure with `get_a_single_campaign` (simplified sequence + settings) to explain **what differs** — channel mix (email, call tasks, SMS), number of steps, step timing, and list size. Tie structural differences to the outcome deltas ("the 3.8% campaign is a 2-step sequence to 120 tight-ICP leads; the 0.9% one is a 5-step sequence to 1,500 leads").
 
 ### Phase 4 — Verdict each metric against benchmarks
 
@@ -41,29 +41,19 @@ Apply the thresholds below and label each metric ❌ Bad / 🟡 Average / ✅ Go
 
 1. Deliverability signals (bounces, open collapse) → if broken, stop here and route to `deliverability-health-check`.
 2. Reply rate (the metric that matters most).
-3. LinkedIn accept rate (entry point on LinkedIn steps).
-4. Positive reply rate / meetings (pipeline quality).
-5. Open rate (weak, tracking-dependent signal — mention last).
+3. Positive reply rate / meetings (pipeline quality).
+4. Open rate (weak, tracking-dependent signal — mention last).
 
 > The canonical, always-current benchmark home is the **outbound-campaign-architect** skill. Reference it rather than forking numbers; the tables below are the working copy for verdicts.
 
 **Reply rate — based on Enginy platform data, as of 2026**
 
-| Verdict | Email-only reply rate |
+| Verdict | Cold email reply rate |
 |---|---|
 | ❌ Bad | < 2% |
 | 🟡 Average | ~2–4% |
 | ✅ Good | 4–10% |
 | 🚀 Really good | 15%+ |
-
-**Global reply rate by channel mix — based on Enginy platform data, as of 2026**
-
-| Channel mix | Global reply rate |
-|---|---|
-| Email only | 1.1% |
-| LinkedIn + Email | 4.7% |
-| LinkedIn-first sequences | 5.7% |
-| Email-first sequences | 2.6% |
 
 **By list size (tighter = better) — based on Enginy platform data, as of 2026**
 
@@ -76,16 +66,14 @@ Apply the thresholds below and label each metric ❌ Bad / 🟡 Average / ✅ Go
 
 **By steps — based on Enginy platform data, as of 2026**
 
-| Steps | LinkedIn+Email | Email-only |
-|---|---|---|
-| 2 | 7.0% | 1.9% |
-| 3 | 7.2% (sweet spot) | 1.3% |
-| 4 | 5.0% | 1.1% |
-| 5+ | 3.4% | 0.7% |
+| Steps | Email-only reply rate |
+|---|---|
+| 2 | 1.9% (sweet spot) |
+| 3 | 1.3% |
+| 4 | 1.1% |
+| 5+ | 0.7% |
 
 **Positive reply rate (meetings/genuine interest) — based on Enginy platform data, as of 2026:** industry average 0.1–0.5% (1–5 meetings per 1,000 emails); ✅ Good 1–5%.
-
-**LinkedIn connection accept rate — based on Enginy platform data, as of 2026:** ICs ~25%, C-level ~35%, tech 40%+.
 
 **Open rate — based on Enginy platform data, as of 2026:** global ~25%, 50%+ signals a strong subject line. Treat as a rough signal only — see Important Notes.
 
@@ -96,7 +84,6 @@ State the single most likely root cause, then give 1–2 concrete fixes and rout
 - **High open, low reply** → subject works, body doesn't → copy fix → **copywriting-analyzer**.
 - **Low open + low reply, or rising bounces** → deliverability → **deliverability-health-check**.
 - **Good reply, low positive/meetings** → wrong ICP or wrong CTA → targeting → **build-targeted-lead-list**; CTA/copy → **copywriting-analyzer**.
-- **Good email stats, weak global stats** → sequence is email-only → add LinkedIn-first structure → **outbound-campaign-architect**.
 - **Good on small list, falling off at scale** → expected list-size decay → split into tighter sub-ICPs → **build-targeted-lead-list**.
 - **Wrong step count / timing** → sequence structure → **outbound-campaign-architect**.
 
@@ -134,10 +121,10 @@ Offer to re-run this analysis on a regular basis (e.g. weekly). Be honest: this 
 ## Examples
 
 **1. "Analyze my Q3 SaaS Founders campaign."**
-→ `get_campaigns` search "Q3 SaaS Founders" → `get_campaign_analytics` (last 30d) → `get_conversations_analytics` (campaignIds, lastMessageSentBy CONTACT). Reply rate 1.4% on a 2,100-lead email-only sequence. Verdict: 🟡 below the ~2–4% average, but expected at 1,000+ leads (1.1% benchmark). Root cause: list too broad + email-only. Fix: split into sub-ICPs (**build-targeted-lead-list**) and add a LinkedIn-first step (**outbound-campaign-architect**). Returns the campaign `appUrl`.
+→ `get_campaigns` search "Q3 SaaS Founders" → `get_campaign_analytics` (last 30d) → `get_conversations_analytics` (campaignIds, lastMessageSentBy CONTACT). Reply rate 1.4% on a 2,100-lead 5-step sequence. Verdict: 🟡 below the ~2–4% average, and expected at 1,000+ leads (1.1% benchmark). Root cause: list too broad and sequence too long. Fix: split into tighter sub-ICPs (**build-targeted-lead-list**) and tighten to a 2-step sequence (**outbound-campaign-architect**). Returns the campaign `appUrl`.
 
 **2. "Which of my three active campaigns is best and why?"**
-→ `get_campaigns` status ACTIVE → per campaign `get_campaign_analytics` + `get_a_single_campaign`. Comparison table shows Campaign B leads at 6.1% reply (3-step LinkedIn+Email) vs A at 1.2% (4-step email-only). Delta explained by channel mix + step count. Recommend porting B's structure to A via **outbound-campaign-architect**.
+→ `get_campaigns` status ACTIVE → per campaign `get_campaign_analytics` + `get_a_single_campaign`. Comparison table shows Campaign B leads at 4.1% reply (2-step email + call task on 90 trigger-matched leads) vs A at 1.0% (5-step sequence on 1,400 broad leads). Delta explained by list focus and step count. Recommend porting B's structure to A via **outbound-campaign-architect**.
 
 **3. "My open rate is 55% but almost nobody replies."**
 → `get_campaign_analytics` confirms high opens, low replies. Verdict: subject line works, body doesn't. Route the copy rewrite to **copywriting-analyzer**; note the open figure is pixel-dependent and shouldn't be over-trusted.

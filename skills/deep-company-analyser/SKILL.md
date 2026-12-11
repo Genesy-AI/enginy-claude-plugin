@@ -2,14 +2,14 @@
 name: deep-company-analyser
 description: >
   Deep-dive customer-voice intelligence — why customers really buy — using an Enginy-first
-  pipeline (existing company data, LinkedIn/AccountIQ/StoreLeads enrichment) topped up with web
+  pipeline (existing company data, StoreLeads/AI enrichment) topped up with web
   research on case studies and reviews, with findings persisted back into Enginy.
   Use when asked "research my customers", "analyze our ICP", "find customer pain points",
   "what do customers say about us", "why do people buy from us", "customer insights for [company]",
   "competitive positioning research", or "find customer language for messaging".
   Use this BEFORE defining ICP/personas — it reveals what customers actually care about.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Deep Company Analyser — Understand why customers really buy
@@ -37,14 +37,12 @@ Before researching anything externally, call `get_a_single_company` for the targ
 it already exists in Enginy) to see what fields are already populated — industry, size, tech
 stack, prior enrichment. Don't re-research what's already on the record.
 
-### Phase 2 — Enrich via Enginy actions
+### Phase 2 — Enrich via Enginy actions (optional)
 
-For structured data gaps, confirm cost first with `get_credit_pricing`, then run
+For structured data gaps, confirm cost first with `get_credit_pricing` + `get_credit_balance`, then run
 `start_an_actions_run` with the relevant action(s) against the company:
-- `SCRAPE_COMPANY_FROM_LINKEDIN` — refresh core company fields from its LinkedIn page
-- `SCRAPE_COMPANY_ACCOUNTIQ_FROM_LINKEDIN` — AI-generated company insights from LinkedIn
-- `ENRICH_COMPANY_WITH_STORELEADS` — ecommerce platform/tech stack/store metrics, only when the
-  target is an ecommerce/DTC/Shopify-style business
+- `ENRICH_COMPANY_WITH_STORELEADS` — ecommerce platform/tech stack/store metrics, when the target is an ecommerce/DTC/Shopify-style business
+- `FILL_COMPANY_WITH_SMART_FIELDS` — run workspace AI research variables against the company
 
 Poll `get_actions_run_status` until `overallStatus` is terminal (COMPLETED/FAILED/CANCELLED/PARTIAL)
 before moving on.
@@ -55,7 +53,7 @@ before moving on.
 alone. Ask for, or search for:
 - Case studies page (aim for 5–10)
 - G2 / Capterra / TrustRadius reviews
-- LinkedIn company page, blog, competitor URLs
+- Company website, blog, press releases, and competitor URLs
 
 **Source quality hierarchy:** verbatim customer quotes (case studies, reviews) > customer-generated
 metrics (ROI, time saved) > company website claims (validate against reviews) > competitor
@@ -134,8 +132,7 @@ the company record:
 
 - `get_a_single_company` — check what's already known before researching
 - `get_credit_pricing` — confirm cost before running billable enrichment actions
-- `start_an_actions_run` — run `SCRAPE_COMPANY_FROM_LINKEDIN`, `SCRAPE_COMPANY_ACCOUNTIQ_FROM_LINKEDIN`,
-  `ENRICH_COMPANY_WITH_STORELEADS`, and later `FILL_COMPANY_WITH_SMART_FIELDS`
+- `start_an_actions_run` — run `ENRICH_COMPANY_WITH_STORELEADS` and `FILL_COMPANY_WITH_SMART_FIELDS`
 - `get_actions_run_status` — poll enrichment progress
 - `update_company_fields` — persist discrete findings
 - `create_an_ai_variable` — define a reusable company AI variable from the research pattern
@@ -157,15 +154,14 @@ the company record:
 
 ## Examples
 
-1. **New company, nothing in Enginy yet**: user asks to research a company by name. Agent creates/
-   finds the company, runs `SCRAPE_COMPANY_FROM_LINKEDIN` + `SCRAPE_COMPANY_ACCOUNTIQ_FROM_LINKEDIN`
-   after confirming credit cost, polls to completion, then layers in case-study/review research
-   before writing the report and persisting a "primary pain category" AI variable.
+1. **New company, nothing in Enginy yet**: user asks to research a company by name. Agent finds
+   or creates the company, layers in case-study and review research from public sources, writes the
+   report, and offers to persist a "primary pain category" AI variable.
 2. **Existing customer with prior data**: `get_a_single_company` already shows industry, size,
-   tech stack. Agent skips re-scraping those and goes straight to web research for case
+   tech stack. Agent skips redundant enrichment and goes straight to web research for case
    studies/reviews, then updates only the fields that changed.
-3. **Ecommerce brand**: target is a Shopify-based DTC company. Agent adds
-   `ENRICH_COMPANY_WITH_STORELEADS` to the actions run alongside the LinkedIn scrape.
+3. **Ecommerce brand**: target is a Shopify-based DTC company. Agent runs
+   `ENRICH_COMPANY_WITH_STORELEADS` (after confirming credit cost) alongside public review research.
 
 ---
 

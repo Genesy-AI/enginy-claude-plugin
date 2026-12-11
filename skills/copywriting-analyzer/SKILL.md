@@ -279,7 +279,7 @@ Subject: [rewritten if failed, kept if it passed]
 - CTA (deep score only): value question + 15 min + two specific day options — or route the
   CTA choice through `cta-designer` if the existing CTA is a plain "book a call" ask.
 - **The Human Writing Test — final gate before delivering the rewrite.** Read the rewritten
-  copy and ask: "Would a real salesperson send this exact message from their personal account,
+  copy and ask: "Would a real salesperson send this exact email from their work inbox,
   unedited?" If no, rewrite again before handing it back. Every rewrite clears this test.
 
 ---
@@ -290,7 +290,7 @@ Subject: [rewritten if failed, kept if it passed]
 If the user names a campaign instead of pasting copy, pull it directly:
 1. `get_campaigns` (optionally with `search`) to find the campaign if the ID isn't known.
 2. `get_a_single_campaign` with the campaign ID — this returns the public simplified step
-   sequence (each `email` step includes `subject`/`content`; `linkedin_message` steps include
+   sequence (each `email` step includes `subject`/`content`; `sms_message` steps include
    `content`) plus an `appUrl`. Return that `appUrl` to the user.
 3. Run the audit/scorecard against each step's copy in place.
 

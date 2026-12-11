@@ -87,15 +87,14 @@ For each top ICP:
 
 A scored ICP is still a hypothesis until it's run against real data. Turn each top-ranked ICP card into a live AI Finder search and iterate until it's provably narrow and reachable:
 
-1. Call `get_identities` filtered to `linkedinSearchEnabled=true` to confirm which identity/identities can run LinkedIn-based AI Finder searches. If none exist, tell the user they need a Sales Navigator–connected identity (see Important Notes) — proceed with a non-LinkedIn provider (e.g. company-side sourcing) if that's a viable substitute.
-2. Translate the ICP card's firmographics + buyer title into a natural-language query and call `preview_an_ai_finder_search` (omit `provider` to let Enginy auto-route, or pass `LINKEDIN` explicitly with the validated `identityId` if the user wants a specific seat used).
-3. Call `fetch_results_from_an_ai_finder_preview` on the returned `previewId` to pull a sample page of matching records. Report back to the user: the result count (or `hasNextPage` if no total is exposed), and 3–5 sample company/contact names so they can sanity-check fit.
-4. Interpret the count against the narrowness test:
+1. Translate the ICP card's firmographics + buyer title into a natural-language query and call `preview_an_ai_finder_search` (omit `provider` to let Enginy auto-route, or specify a B2B database provider such as `CONTACT_DATABASE`, `COMPANY_DATABASE`, `THEIRSTACK_JOBS`, `THEIRSTACK_TECHNOLOGY`, `STORELEADS`, or `CRUNCHBASE_COMPANIES`).
+2. Call `fetch_results_from_an_ai_finder_preview` on the returned `previewId` to pull a sample page of matching records. Report back to the user: the result count (or `hasNextPage` if no total is exposed), and 3–5 sample company/contact names so they can sanity-check fit.
+3. Interpret the count against the narrowness test:
    - **Dozens or fewer** → too narrow, loosen a constraint
    - **500–5,000** → right size, proceed
    - **Tens of thousands+** → too broad, add a constraint
-5. If it needs adjustment, call `refine_an_ai_finder_preview` with a plain-language `feedback` instruction (e.g. "narrow to 50–500 employees", "exclude agencies", "only US-based"). This returns a new `previewId` — repeat steps 3–4 on it. Keep iterating until the ICP lands in the right range.
-6. Once validated, update the ICP card's Reachability score and list-building filters with what was actually proven to work, and hand the validated `previewId` (and search text/filters) to **list-builder** or **build-targeted-lead-list** to execute the full import.
+4. If it needs adjustment, call `refine_an_ai_finder_preview` with a plain-language `feedback` instruction (e.g. "narrow to 50–500 employees", "exclude agencies", "only US-based"). This returns a new `previewId` — repeat steps 2–3 on it. Keep iterating until the ICP lands in the right range.
+5. Once validated, update the ICP card's Reachability score and list-building filters with what was actually proven to work, and hand the validated `previewId` (and search text/filters) to **list-builder** or **build-targeted-lead-list** to execute the full import.
 
 ### Phase 6 — If ICP is still too broad or too narrow after validation
 
@@ -107,7 +106,6 @@ If truly blocked (no product info): ask for website URL or 2-3 best existing cus
 
 ## Enginy MCP tools used
 
-- `get_identities` (filter `linkedinSearchEnabled=true`) — find which identity can run LinkedIn AI Finder searches
 - `preview_an_ai_finder_search` — turn the ICP into a live search, no data imported yet
 - `fetch_results_from_an_ai_finder_preview` — pull sample matching records and counts for a preview
 - `refine_an_ai_finder_preview` — iteratively tighten or loosen the preview with plain-language feedback
@@ -118,23 +116,19 @@ If truly blocked (no product info): ask for website URL or 2-3 best existing cus
 ## Important Notes
 
 - **Preview ≠ import.** `preview_an_ai_finder_search` and `fetch_results_from_an_ai_finder_preview` don't consume workspace credits or persist data — they're safe to iterate on freely. Credits are consumed downstream, at import and enrichment time; before handing off to a list-building or enrichment skill, check `get_credit_pricing` and `get_credit_balance` and confirm with the user.
-- **LinkedIn validation needs a connected identity.** Only identities with `linkedinSearchEnabled: true` (Sales Navigator + valid credentials) can run LinkedIn AI Finder searches. If none exist, direct the user to connect one — see https://docs.enginy.ai.
 - **Query/feedback text is capped** at 1–2000 characters for both `preview_an_ai_finder_search` and `refine_an_ai_finder_preview`.
 - **`refine_an_ai_finder_preview` is rate-limited** to 10 requests/minute — don't loop faster than that.
-- Always surface any `appUrl` fields returned by Enginy tools (e.g. on identities) so the user can open the record directly.
+- Always surface any `appUrl` fields returned by Enginy tools so the user can open records directly.
 
 ---
 
 ## Examples
 
 **Example 1 — Validating a hypothesis that turns out too broad**
-User: "Who should we target for our RevOps automation tool?" → You draft ICP "Series B SaaS, 75–200 employees, RevOps team of 2+." → `get_identities` finds a Sales Nav–enabled identity → `preview_an_ai_finder_search` with that firmographic text returns ~40,000 matches → too broad → `refine_an_ai_finder_preview` with feedback "only companies that posted a RevOps or Sales Ops job in the last 60 days" → new preview returns ~1,800 matches, sample records check out → ICP finalized at Reachability 5/5.
+User: "Who should we target for our RevOps automation tool?" → You draft ICP "Series B SaaS, 75–200 employees, RevOps team of 2+." → `preview_an_ai_finder_search` with that firmographic text returns ~40,000 matches → too broad → `refine_an_ai_finder_preview` with feedback "only companies that posted a RevOps or Sales Ops job in the last 60 days" → new preview returns ~1,800 matches, sample records check out → ICP finalized at Reachability 5/5.
 
 **Example 2 — Validating a hypothesis that turns out too narrow**
 User has an ICP of "Series A fintechs in NYC using Plaid." → preview returns 12 matches → too narrow → refine by dropping the geography constraint → preview returns 640 matches → right size, hand off to build-targeted-lead-list.
-
-**Example 3 — No LinkedIn identity connected**
-User asks to validate an ICP but `get_identities?linkedinSearchEnabled=true` returns empty → tell the user they need to connect a Sales Navigator seat (link to https://docs.enginy.ai) → offer to validate reachability via a non-LinkedIn provider (e.g. company-level firmographic search) in the meantime.
 
 ---
 
@@ -145,7 +139,6 @@ User asks to validate an ICP but `get_identities?linkedinSearchEnabled=true` ret
 | Preview returns 0 or a handful of results | Loosen a constraint (drop geography, widen size range) and call `refine_an_ai_finder_preview` |
 | Preview returns tens of thousands+ | Add a specific trigger, tech signal, or tighter size band via `refine_an_ai_finder_preview` |
 | `refine_an_ai_finder_preview` returns 422 (AI couldn't build a valid refined search) | Rephrase the feedback as one concrete instruction rather than several vague ones |
-| No identity with `linkedinSearchEnabled: true` | User needs to connect a LinkedIn Sales Navigator seat — see https://docs.enginy.ai; use a non-LinkedIn provider meanwhile |
 | Sample records don't match the intended fit | The natural-language query was likely under-specified — add explicit titles, size, or industry to the query and re-preview rather than relying on refine alone |
 
 ---

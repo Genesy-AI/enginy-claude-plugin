@@ -39,10 +39,9 @@ Ask the user for the following in a single message. Don't ask one by one.
 
 1. **ICP**: Who are you targeting? (role, company size, industry, seniority)
 2. **Offer**: What are you selling, and what's the core value prop in one sentence?
-3. **Channels available**: Email only? Email + LinkedIn? Email + LinkedIn + calls? WhatsApp?
+3. **Channels available**: Email only? Email + manual call tasks? Email + SMS (when enabled)?
 4. **List size**: How many contacts are in this campaign (approx)?
-5. **Context**: Cold outreach, post-trigger event (e.g. funding, job change), warm list (they know you)?
-6. **Audience profile** *(only if LinkedIn is available)*: Is this audience young and urban (under 35, startup/tech world), or more traditional (40+, corporate, non-tech)?
+5. **Context**: Cold outreach, post-trigger event (e.g. funding, hiring, tech change), warm list (they know you)?
 
 If the user already provided some of these, don't re-ask — extract from context and confirm.
 
@@ -52,57 +51,33 @@ Use the rules below to design the sequence. **All reply-rate figures in this sec
 based on Enginy platform data, as of 2026**, and describe aggregate historical performance —
 treat them as directional, not a guarantee for any specific ICP/offer combination.
 
-#### Rule 1 — Always lead with LinkedIn if available
+#### Rule 1 — Calls concentrate effort on high-value accounts
 
-Based on Enginy platform data, as of 2026: LinkedIn-first sequences achieve **5.7% global reply
-rate** vs **2.6%** for email-first (2.2x difference). LinkedIn opens the relationship before the
-email arrives — the email then lands as a follow-up from someone they've already seen, not a
-cold stranger.
+Calls are manual and time-intensive, so teams that add calls to large lists either send to far
+fewer contacts or abandon the follow-through. Calls are higher quality per touchpoint, but they
+create a volume bottleneck: **calls don't scale volume, they concentrate effort on high-value
+accounts.** That's a different job than a high-volume email sequence, not a worse one.
 
-→ If LinkedIn is available: **always start the sequence with a LinkedIn action**.
+→ Recommend `task` (call) steps **only when list size is small** (under 50 contacts) and the
+deal size justifies the manual effort, or gated behind an engagement condition (`email_opened`
+or `email_clicked`).
 
-#### Rule 2 — The multichannel multiplier is real, but calls are a bottleneck
+#### Rule 2 — Fewer steps beats more steps for cold email
 
 Based on Enginy platform data, as of 2026 (analysis of 244,000+ campaigns, 249M+ emails sent):
 
-| Channel mix | Global reply rate |
+| Steps | Email-only reply rate |
 |---|---|
-| Email only | 1.1% |
-| LinkedIn + Email | 4.7% (4.3x email-only) |
-| LinkedIn + Email + Call | 2.8% |
+| 2 steps | **1.9% ← sweet spot** |
+| 3 steps | 1.3% |
+| 4 steps | 1.1% |
+| 5+ steps | 0.7% |
 
-**LinkedIn + Email combined is the multiplier.** The jump from 1.1% (email only) to 4.7%
-(4.3x) is the single biggest lever in this table, and it comes from combining exactly these two
-channels — not from stacking on more.
+For **email-only**: keep it to 2 steps (3 max when a clear trigger or branch warrants it). Each
+additional unprompted step degrades performance and raises spam complaints. Less is more —
+better to improve the 2 steps than add a 4th or 5th.
 
-Counterintuitive finding: adding calls **lowers** the global reply rate. Why? Calls are manual
-and time-intensive, so teams that add calls either send to far fewer contacts, or abandon the
-follow-through. Calls are higher quality per touchpoint, but they create a volume bottleneck:
-**calls don't scale volume, they concentrate effort on high-value accounts.** That's a
-different job than a sequence, not a worse one.
-
-→ Recommend calls **only when list size is small** (under 50 contacts) and the deal size
-justifies the manual effort. Position calls as high-intent follow-ups on accounts worth the
-manual time, not as an opener or a volume channel.
-
-#### Rule 3 — Fewer steps beats more steps (especially email-only)
-
-Based on Enginy platform data, as of 2026:
-
-| Steps | Email only | LinkedIn + Email |
-|---|---|---|
-| 2 steps | 1.9% | 7.0% |
-| 3 steps | 1.3% | **7.2% ← sweet spot** |
-| 4 steps | 1.1% | 5.0% |
-| 5+ steps | 0.7% | 3.4% |
-
-For **email-only**: keep it to 2 steps max. Each additional step degrades performance
-significantly. Less is more — better to improve the 2 steps than add a 3rd.
-
-For **LinkedIn + Email**: **3 steps is the sweet spot** (7.2%). Performance drops noticeably
-at 4 steps and sharply at 5+. Don't build long sequences — build better ones.
-
-#### Rule 4 — List size is a performance multiplier
+#### Rule 3 — List size is a performance multiplier
 
 Based on Enginy platform data, as of 2026:
 
@@ -120,29 +95,15 @@ personalization — it reflects ICP sharpness, message relevance, and sender rep
 → If the user's list exceeds 200 contacts, **recommend splitting into tighter segments**
 (by trigger, by sub-ICP, by company size) rather than sending one big campaign.
 
-#### Rule 5 — Simulate human behavior with conditional steps
+#### Rule 4 — Branch on real engagement signals
 
-The sequences that perform best mimic how a real human would follow up — not just a timer
-firing. Build in these behavioral logic patterns wherever relevant (Step 4 maps each of these
-directly onto Enginy step types):
+The sequences that perform best react to buyer behavior rather than firing blind timers. Build
+in conditional logic wherever relevant (Step 4 maps each directly onto Enginy step types):
 
-- **LinkedIn profile visit before email**: signals that a human looked you up, increases open rate
+- **If email clicked or opened → create a manual `CALL` task** for high-value accounts
 - **Email right after an unanswered call**: natural follow-up ("just tried to reach you")
-- **If LinkedIn invite not accepted after 7 days → switch to email**: don't wait forever
-- **If LinkedIn invite accepted but no reply → send a message, not an email**: use the warm channel
-- **Don't stack two emails back to back** if LinkedIn is available — use the channel switch as the pattern interrupt
-
-#### Rule 6 — Voice notes: selective use only
-
-Based on Enginy platform data, as of 2026: LinkedIn voice notes increase LinkedIn reply rate
-from **26.9% to 29.5%** (+10% relative uplift). Worth using — but only for the right audience.
-
-Use voice notes when: audience is under ~35, works in tech/startup, urban, informal culture.
-Do NOT use voice notes when: audience is 40+, traditional industry (finance, legal, manufacturing,
-pharma), corporate/enterprise, or any context where formality is expected.
-
-When in doubt, don't use them. A voice note that feels out of place damages the relationship
-more than it helps.
+- **If no reply after step 2 → end cleanly** (or route to a separate low-frequency nurture campaign)
+- **Check `has_professional_email` before sending** so missing addresses are handled cleanly
 
 ### Step 3 — Output the sequence architecture
 
@@ -164,7 +125,7 @@ note it as "based on Enginy platform data, as of 2026"]
 
 **Step 1 — [Day X] — [Channel] — [Action type]**
 *Purpose:* [What this step is trying to do psychologically / what it signals to the prospect]
-*Conditional logic:* [If any — e.g. "Only send if LinkedIn invite was accepted"]
+*Conditional logic:* [If any — e.g. "Only create call task if email was clicked"]
 *Timing note:* [Why this timing, not another]
 
 **Step 2 — [Day X] — [Channel] — [Action type]**
@@ -210,11 +171,9 @@ Use these as defaults unless the context suggests otherwise:
 
 | Gap | Recommended |
 |---|---|
-| LinkedIn action → First email | 1–2 days |
-| Email → LinkedIn follow-up | 2–3 days |
 | Email → Email follow-up | 3–5 days |
+| Email opened/clicked → Call task | Same day or next business day |
 | After unanswered call → Email | Same day or next morning |
-| LinkedIn invite timeout (no accept) | 7 days, then switch to email |
 | Total sequence duration | 10–21 days max |
 
 Keep sequences tight. The goal is to be memorable and relevant, not persistent and annoying.
@@ -223,28 +182,17 @@ A 3-week sequence that ends cleanly is better than a 6-week sequence that trails
 ### Step 4 — Map the sequence to Enginy's campaign step model
 
 Once copy is approved, translate the architecture into `create_campaign`'s public `steps`
-array, in order, first action to last:
+array, in order, first action to last (supported step types on `/mcp/claude`):
 
 | Sequence element | Enginy step `type` | Key fields |
 |---|---|---|
-| Cold email | `email` | `subject`, `content`, `delay` |
-| LinkedIn connection request | `linkedin_connection` | `content` (note), `waitForAcceptance: {value, unit: "days"}` to branch, `onAccepted` / `onNotAccepted` |
-| LinkedIn follow-up message | `linkedin_message` | `content`, optional `attachment`/`attachmentName`/`contentType` |
-| Several LinkedIn messages sent back-to-back | `linkedin_message_bundle` | `messages[]` |
-| LinkedIn InMail | `linkedin_inmail` | `subject`, `content` |
-| LinkedIn profile visit (Rule 5 pattern interrupt) | `linkedin_visit_profile` | `delay` only |
-| LinkedIn "like last post" touch | `linkedin_like_last_post` | `reactionType` |
-| LinkedIn voice note (Rule 6, selective use) | `linkedin_voice_message` | `content`, `voiceId` (from `get_voices`), optional `voiceSettings` |
-| WhatsApp touch | `whatsapp_message` | `content` — only if workspace + identity are WhatsApp-enabled |
+| Cold email | `email` | `subject`, `content` (or `aiMessageId`/`messageTemplateId`), `thread`, `delay` |
+| Official SMS touch | `sms_message` | `content` — only when SMS is enabled on the workspace and SMS consent is confirmed |
 | Manual call / human follow-up | `task` | `taskType`, `title`, `ownerId` (required if `get_task_owners` returns owners), `note` |
-| Branching logic (Rule 5 conditionals) | `condition` | `condition.type` — one of `has_linkedin_profile`, `has_professional_email`, `is_already_connected`, `has_been_contacted`, `has_whatsapp_account`, `email_opened`, `email_clicked`, `task_completed`, `connection_accepted`, `lead_field`; email/task/connection variants need `waitFor: {value, unit}`; `onTrue`/`onFalse` |
+| Branching logic (Rule 4 conditionals) | `condition` | `condition.type` — one of `has_professional_email`, `has_phone_number`, `has_been_contacted`, `can_receive_sms`, `email_opened`, `email_clicked`, `lead_field`; timed email variants need `waitFor: {value, unit}`; `onTrue`/`onFalse` |
 | Timing gaps (timing reference table) | `delay` on the next step | `{value, unit: seconds\|minutes\|hours\|days}` |
 | Route into a different nurture campaign | `add_to_another_campaign` | `campaignId` |
 | Explicit branch stop | `end` | — |
-
-This is a direct mapping — e.g. Rule 5's "if LinkedIn invite not accepted after 7 days →
-switch to email" becomes a `linkedin_connection` step with
-`waitForAcceptance: {value: 7, unit: "days"}` and the email step placed in `onNotAccepted`.
 
 ### Step 5 — Validate, then create the draft
 
@@ -271,7 +219,6 @@ it next with the new campaign's ID. Do not assign contacts or flip campaign stat
 - `create_campaign`
 - `validate_campaign`
 - `get_task_owners`
-- `get_voices`
 - `get_identities`
 
 ---
@@ -285,10 +232,7 @@ it next with the new campaign's ID. Do not assign contacts or flip campaign stat
   references them from here; don't copy the tables into other skills.
 - `create_campaign` / `validate_campaign` only accept the public simplified `steps` model —
   arbitrary internal editor-graph wiring from an existing campaign is not preserved by this path.
-- WhatsApp steps require the workspace and the sending identity to be configured for WhatsApp —
-  otherwise omit `whatsapp_message` steps.
-- Voice-note steps need a `voiceId` from `get_voices` (system voice or identity-cloned voice) —
-  pick one matching the audience per Rule 6, or skip voice notes for 40+/traditional audiences.
+- SMS steps require SMS to be enabled on the workspace and explicit SMS consent confirmation.
 - Personalization placeholders use Enginy's single-brace syntax (`{firstName}`, `{company}`,
   `{identity.name}`) — confirm the exact variable names available in this workspace before
   finalizing copy.
@@ -304,16 +248,16 @@ it next with the new campaign's ID. Do not assign contacts or flip campaign stat
 
 ## Examples
 
-**Example 1 — VP Sales at Series B SaaS, email + LinkedIn, 120 contacts**
-Rule 1 (LinkedIn-first) + Rule 3 (3-step sweet spot for LinkedIn+Email) → architecture:
-`linkedin_connection` (`waitForAcceptance: 7 days`) → `onAccepted`: `linkedin_message` →
-`onNotAccepted`: `email` → shared follow-up `email` after the branch rejoins. Step 4 turns this
-into the `steps[]` skeleton above; Step 5 runs `validate_campaign` then `create_campaign`;
-Step 6 hands the new campaign ID to `launch-campaign`.
+**Example 1 — VP Sales at Series B SaaS, email + high-intent call task, 120 contacts**
+Rule 2 (2-step sweet spot for cold email) + Rule 4 (engagement branching) → architecture:
+`email` (opener) → `condition` (`email_clicked`, `waitFor: 4 days`) → `onTrue`: `task` (`CALL`,
+follow up with engaged buyer) → `onFalse`: `email` (`thread: "reply"`, follow-up). Step 4 turns
+this into `steps[]`; Step 5 runs `validate_campaign` then `create_campaign`; Step 6 hands the
+new campaign ID to `launch-campaign`.
 
 **Example 2 — Email-only, list of 800**
-Rule 4 flags 800 as underperforming (1.9% band) → recommend splitting into 4 segments of ~200
-by sub-ICP or trigger event. Rule 3 caps email-only at 2 steps. Each segment becomes its own
+Rule 3 flags 800 as underperforming (1.9% band) → recommend splitting into 4 segments of ~200
+by sub-ICP or trigger event. Rule 2 caps email-only at 2 steps. Each segment becomes its own
 `create_campaign` draft with a 2-step `email` → `email` sequence.
 
 **Example 3 — Small list (30), high deal size**
@@ -329,8 +273,7 @@ required and added to the `task` step before `validate_campaign`/`create_campaig
 |---|---|---|
 | `validate_campaign` returns `steps[0].onTrue[1].subject` error | Nested branch step missing a required field | Go to that exact path, fix that step, re-validate |
 | `create_campaign` 400 on a `task` step | `ownerId` missing when `get_task_owners` returned owners | Call `get_task_owners`, add `ownerId` to every `task` step |
-| `whatsapp_message` step rejected | Workspace/identity not WhatsApp-enabled | Remove the step, or enable WhatsApp on the identity first |
-| `linkedin_connection` `waitForAcceptance` rejected | `unit` isn't `"days"` or `value < 1` | Set `unit: "days"`, `value >= 1` (integer) |
+| `sms_message` step rejected | Workspace not SMS-enabled or consent missing | Enable SMS and confirm SMS consent first, or use email/task steps |
 | Campaign created but nothing sends | Expected — `create_campaign` only creates a draft | Run `launch-campaign` to assign contacts and activate |
 | Benchmarks seem off for this ICP | Tables are aggregate Enginy platform data, as of 2026 | Treat as directional; cross-check this workspace's own results with `campaign-performance-analyzer` |
 

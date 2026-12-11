@@ -42,9 +42,9 @@ defaulting to a call.
    sales/demo calls, one contact and one agenda at a time.
 
 ### Phase 2 — Fill gaps only if the record is thin
-1. If key fields for the call are missing (role, seniority, company size,
-   industry, recent company context), consider `SCRAPE_LEAD_FROM_LINKEDIN` and
-   `SCRAPE_COMPANY_ACCOUNTIQ_FROM_LINKEDIN` (AI company insights).
+1. If key contact/company fields for the call are missing, consider
+   `ENRICH_WITH_EMAIL`, `ENRICH_WITH_PHONE`, `ENRICH_COMPANY_WITH_STORELEADS`
+   (for ecommerce accounts), or workspace AI variables (`FILL_COMPANY_WITH_SMART_FIELDS`).
 2. These are **billable**. Call `get_credit_pricing` + `get_credit_balance`,
    show the cost, and confirm before `start_an_actions_run`. Poll
    `get_actions_run_status` to completion. Skip this phase entirely when the
@@ -119,7 +119,7 @@ get_conversation_messages, get_tasks, create_task, build_inbox_link
 
 ## Important notes
 
-- **Confirm before spend.** Phase 2 scraping is billable; always price and
+- **Confirm before spend.** Phase 2 enrichment is billable; always price and
   confirm before `start_an_actions_run`. Most briefs need no enrichment — skip
   it when the record is already sufficient.
 - **No value, no call.** If the brief can't identify something the prospect
@@ -150,7 +150,7 @@ points on time-to-value, and suggests booking a technical follow-up. Save as a
 task due today, return the inbox link.
 
 **2. Cold-ish account, thin record.** Contact has only name + company. Confirm
-~X credits for `SCRAPE_LEAD_FROM_LINKEDIN` + `SCRAPE_COMPANY_ACCOUNTIQ_FROM_LINKEDIN`,
+~X credits for `ENRICH_WITH_EMAIL` + `ENRICH_WITH_PHONE` (or a company AI variable),
 run, poll. Add web-search news (recent funding round). Brief covers who they are,
 the raise as an opener, likely scaling pains, and a discovery-call ask.
 
@@ -163,7 +163,7 @@ search isn't enabled here."
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | `get_inbox_contact_messages` returns nothing | No thread, or history is archived | Retry with `archived: true`; the contact may be truly cold |
-| Company fields sparse after scrape | LinkedIn page thin or no URL on record | Add a company LinkedIn URL first, or note the gap in the brief |
+| Company fields sparse | Limited data on record | Supplement with public website/news web search or note the gap in the brief |
 | Web-search step unavailable | No web search in the client | Build from Enginy data; flag the missing section |
 | `create_task` 400 | Missing required `type`/`subject` | Provide both; attach brief in `notes` |
 | Duplicate/irrelevant talking points | Didn't read campaign history | Check campaign membership before drafting angles |

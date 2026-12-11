@@ -6,10 +6,10 @@ description: >
   Use when asked "how to reply to this", "they said X what do I say", "handle this objection",
   "got a response from a prospect", "check my inbox", "handle my replies", "interested reply",
   "not interested reply", "next step after reply", "competitor objection", "pricing question",
-  or "how do I respond to this email/LinkedIn message". Always use this skill before writing or
+  or "how do I respond to this email". Always use this skill before writing or
   sending any reply to a prospect in Enginy.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Reply Handler — Turn replies into relationships
@@ -63,14 +63,12 @@ Using the pulled message history, identify:
 - Decision-maker status (buyer / champion / influencer / gatekeeper)
 - Hidden meaning: "not right now" → real interest or polite brush-off? "Already using X" → happy or open?
 
-### Phase 3 — Tag the thread
+### Phase 3 — Plan the thread tag (confirm before writing)
 
-1. Call `list_inbox_tags` to see the existing tag set.
-2. If a tag for this classification doesn't exist yet, create it with `create_inbox_tag`
-   (suggested names: `Positive Interest`, `Soft Interest`, `Objection`, `Not Interested`,
-   `Timing`, `Wrong Person`, `Question`).
-3. Call `attach_inbox_tags_to_a_contact_thread` with the contact's `contactId` and the
-   resolved numeric `tagIds`.
+1. Call `list_inbox_tags` to inspect the existing tag set (read-only).
+2. Recommend the matching classification tag (`Positive Interest`, `Soft Interest`, `Objection`,
+   `Not Interested`, `Timing`, `Wrong Person`, `Question`) alongside your draft options below, and
+   only call `create_inbox_tag` / `attach_inbox_tags_to_a_contact_thread` after the user confirms.
 
 ### Phase 4 — Apply the response doctrine and draft
 
@@ -113,13 +111,16 @@ before sending — never guess. When confirmed:
 1. Resolve the correct `senderIdentityId` for the thread (via `get_identities` if not already
    known from Phase 1).
 2. Call `send_inbox_message` with `contactId`, `senderIdentityId`, `message`, and `type`
-   (`EMAIL` or `LINKEDIN` — omit to let Enginy pick the last replyable channel).
+   (`EMAIL`, the default when omitted, or `SMS` when SMS is enabled for the workspace and the
+   user passes a `requestId`).
+3. Apply the confirmed tag with `create_inbox_tag` (if needed) and
+   `attach_inbox_tags_to_a_contact_thread`.
 
-### Phase 6 — Housekeeping by classification
+### Phase 6 — Housekeeping by classification (only after confirmation)
 
-- **Not interested / opt-out**: `add_blocklist_entries_by_value` (`reason: "NOT_INTERESTED"`,
-  `type: "EMAIL"` or `"LINKEDIN_URL"`) + `pause_a_contact_in_a_campaign` (stop any active
-  sequence) + `archive_inbox_contact_thread` once the exit reply is sent.
+- **Not interested / opt-out**: on explicit confirmation, `add_blocklist_entries_by_value`
+  (`reason: "NOT_INTERESTED"`, `type: "EMAIL"` or `"DOMAIN"`) + `pause_a_contact_in_a_campaign`
+  (stop any active sequence) + `archive_inbox_contact_thread` once the exit reply is sent.
 - **Meeting booked / positive**: `pause_a_contact_in_a_campaign` (a human conversation is now
   live — stop the automated sequence) + `create_task` for the concrete follow-up (e.g. the
   discovery call), with a `dueDate` and `subject` describing it.
@@ -214,7 +215,7 @@ Before suggesting any response:
   `create_inbox_tag` if missing) before calling `attach_inbox_tags_to_a_contact_thread`.
 - **`archive_inbox_contact_thread` is lead-level** — it archives *all* visible threads for that
   contact, not just one channel. Only archive genuinely dead threads.
-- **Host requirements**: needs a connected Enginy inbox (email and/or LinkedIn identity) and an
+- **Host requirements**: needs a connected Enginy email (or SMS-enabled) identity and an
   Enginy connection with the `MESSAGING_READ`/`MESSAGING_WRITE`, `BLOCKLIST_WRITE`,
   `CAMPAIGNS_WRITE`, and `TASKS_WRITE` scopes.
 - If a tool is rejected for permissions after the user already authorized, it's usually the MCP

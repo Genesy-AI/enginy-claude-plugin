@@ -149,7 +149,7 @@ Subject lines (3) · Email opener · LinkedIn (80 chars)
 Offer to turn the winning variants into reusable Enginy assets rather than leaving them as
 prose:
 - A finished one-liner/value-prop/full-offer variant for a single channel → `create_a_message_template`
-  (name, channel, messages array, optional subject for EMAIL/LINKEDIN_INMAIL).
+  (name, channel: "EMAIL", messages array, optional subject).
 - An offer variant that should be personalized per-contact at send time → `create_an_ai_message`
   (name, channel, toneId, model, outputLength, prompt) — this requires the workspace's AI
   variable split to be enabled; if the tool 403s, tell the user their workspace is on the legacy

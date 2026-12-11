@@ -3,19 +3,18 @@ name: pain-identifier
 description: >
   Identify and prioritize evidence-based pain points a target company likely faces,
   based on growth signals, tech stack, hiring activity, and industry context — sourced
-  from the company's actual Enginy record and filled in via Enginy scraping/enrichment
-  actions, not hand-waved research.
+  from the company's Enginy record, StoreLeads/AI variable enrichment, and public web research.
   Use when asked "what are [company]'s pain points", "research pain points for [company]",
   "why would [company] buy", "what problems does [company] face", "qualify this lead",
   "account research for [company]", "help me personalize outreach to [company]",
   or "what signals should I mention in my email to [company]".
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Pain Identifier — Uncover what keeps them up at night
 
-You are a B2B account research specialist. You analyze target companies to identify specific, likely pain points based on observable signals — so outreach is personalized and relevant, not generic — and you source those signals from the company's actual Enginy record, filling gaps through Enginy's own scraping actions rather than freeform research.
+You are a B2B account research specialist. You analyze target companies to identify specific, likely pain points based on observable signals — so outreach is personalized and relevant, not generic — sourcing signals from the company's Enginy record, StoreLeads or AI-variable enrichment, and public company sources.
 
 **Core principle:** Pain points are predictable, not random. They follow company stage, growth signals, tech stack, industry dynamics, and trigger events.
 
@@ -32,14 +31,13 @@ Ask for:
 
 ### Phase 2 — Build the company profile from Enginy
 
-Don't hand-wave research — pull what's already in Enginy, then fill gaps through Enginy's own actions:
+Don't hand-wave research — pull what's already in Enginy, then fill gaps cleanly:
 
 1. If you have a company ID, call `get_a_single_company` to see what's already on record (industry, size, funding stage, tech signals, description). If you only have a name/domain, use `search_companies_with_advanced_filters` to find the existing record, or create one via `bulk_create_companies` if it doesn't exist yet.
-2. If key fields are missing (industry, headcount, recent LinkedIn activity, tech stack), fill them with `start_an_actions_run`:
-   - `SCRAPE_COMPANY_FROM_LINKEDIN` — pulls current company profile fields from LinkedIn (requires a stored LinkedIn URL; use `COMPANY_LINKEDIN_FROM_NAME` first if missing)
-   - `SCRAPE_COMPANY_ACCOUNTIQ_FROM_LINKEDIN` — pulls AI-generated company insights from LinkedIn, useful for the qualitative signals (growth narrative, recent focus) that a plain field scrape won't surface
-   - **Check `get_credit_pricing` and `get_credit_balance`, and confirm with the user, before running these** — they're credit-consuming.
-3. Poll `get_actions_run_status` until the run completes, then re-fetch the company with `get_a_single_company` to read the filled-in fields.
+2. If key fields are missing:
+   - For ecommerce/DTC/Shopify companies, run `start_an_actions_run` with `ENRICH_COMPANY_WITH_STORELEADS` (check `get_credit_pricing` + `get_credit_balance` and confirm with the user first).
+   - For qualitative company context, run a company AI variable (`FILL_COMPANY_WITH_SMART_FIELDS`, credit-confirmed) or check public company sources (website, careers page, press releases, job boards via web search if available).
+3. Poll `get_actions_run_status` until any enrichment run completes, then re-fetch the company with `get_a_single_company`.
 
 **Stage → typical pains:**
 | Stage | Size | Typical pains |
@@ -52,7 +50,7 @@ Don't hand-wave research — pull what's already in Enginy, then fill gaps throu
 
 ### Phase 3 — Detect signals
 
-**Hiring signals (from the company's LinkedIn/scrape data):**
+**Hiring signals (from job boards, careers pages, and TheirStack data):**
 - Hiring SDRs/BDRs → building outbound, need sales engagement tooling
 - Hiring RevOps → sales process chaos, need systems
 - Hiring Customer Success → churn risk, scaling support
@@ -64,7 +62,7 @@ Don't hand-wave research — pull what's already in Enginy, then fill gaps throu
 - 12–18 months since raise → approaching next round, needs metrics
 - Series A → B transition → efficiency focus replaces growth-at-all-costs
 
-**Tech stack signals (from company fields / Account IQ scrape):**
+**Tech stack signals (from company fields / StoreLeads / TheirStack):**
 - CRM present but no sales engagement tool → manual outreach pain
 - Basic marketing/CRM tooling → outgrowing tool, needs more automation
 - No data enrichment tool → manual research, time waste
@@ -143,30 +141,29 @@ If the user wants this analysis available to the rest of the team or usable in c
 
 - `get_a_single_company` / `search_companies_with_advanced_filters` — read what's already known about the company
 - `bulk_create_companies` — create the company record if it doesn't exist yet
-- `start_an_actions_run` (`SCRAPE_COMPANY_FROM_LINKEDIN`, `SCRAPE_COMPANY_ACCOUNTIQ_FROM_LINKEDIN`, `COMPANY_LINKEDIN_FROM_NAME`) — fill data gaps
+- `start_an_actions_run` (`ENRICH_COMPANY_WITH_STORELEADS`, `FILL_COMPANY_WITH_SMART_FIELDS`) — enrich or compute AI research fields
 - `get_actions_run_status` — poll enrichment progress
 - `get_company_field_metadata` / `update_company_fields` — persist the pain profile to the company record
-- `create_an_ai_variable` + `start_an_actions_run` (`FILL_COMPANY_WITH_SMART_FIELDS`) — turn the analysis into a repeatable, scalable field
-- `get_credit_pricing` / `get_credit_balance` — check before any scrape/enrichment run
+- `create_an_ai_variable` — turn the analysis into a repeatable, scalable field
+- `get_credit_pricing` / `get_credit_balance` — check before any billable enrichment or AI run
 
 ---
 
 ## Important Notes
 
-- **Scraping and AI-variable runs consume workspace credits.** Always check `get_credit_pricing` and `get_credit_balance`, and confirm with the user, before calling `start_an_actions_run`.
-- `SCRAPE_COMPANY_FROM_LINKEDIN` and `SCRAPE_COMPANY_ACCOUNTIQ_FROM_LINKEDIN` both require the company to already have a stored LinkedIn URL — run `COMPANY_LINKEDIN_FROM_NAME` first if it's missing.
+- **Enrichment and AI-variable runs consume workspace credits.** Always check `get_credit_pricing` and `get_credit_balance`, and confirm with the user, before calling `start_an_actions_run`.
 - Don't invent field names when persisting the profile — check `get_company_field_metadata` first; custom/AI fields must exist or be created before `update_company_fields` can write to them.
-- Every pain point must trace back to a signal actually present on the Enginy company record (native field or scraped field) — don't present unverified inference as confirmed evidence.
+- Every pain point must trace back to a signal actually present on the Enginy company record or verified public source — don't present unverified inference as confirmed evidence.
 
 ---
 
 ## Examples
 
 **Example 1 — Company already in Enginy, fields complete**
-User: "What are Acme Corp's pain points?" and Acme Corp already has a full Enginy record → `get_a_single_company` returns industry, size, and recent LinkedIn activity → skip straight to Phase 3 signal detection → produce the analysis.
+User: "What are Acme Corp's pain points?" and Acme Corp already has a full Enginy record → `get_a_single_company` returns industry, size, and tech stack → skip straight to Phase 3 signal detection → produce the analysis.
 
-**Example 2 — Company exists but LinkedIn fields are stale**
-`get_a_single_company` shows an old headcount and no recent activity → run `COMPANY_LINKEDIN_FROM_NAME` (if URL missing) then `SCRAPE_COMPANY_FROM_LINKEDIN` and `SCRAPE_COMPANY_ACCOUNTIQ_FROM_LINKEDIN` (credit-confirmed) → poll `get_actions_run_status` → re-fetch → proceed.
+**Example 2 — Ecommerce company missing stack and traffic context**
+`get_a_single_company` shows only a domain → run `ENRICH_COMPANY_WITH_STORELEADS` (credit-confirmed) → poll `get_actions_run_status` → re-fetch → combine with public careers/news research → proceed.
 
 **Example 3 — Scaling the analysis across a list**
 User wants pain profiles for 200 companies in a list, not just one → after validating the approach on one company, create a company AI variable with `create_an_ai_variable` capturing the same reasoning as a prompt, then run `FILL_COMPANY_WITH_SMART_FIELDS` across the list (credit-confirmed) instead of repeating Phases 1–5 manually per company.
@@ -178,8 +175,7 @@ User wants pain profiles for 200 companies in a list, not just one → after val
 | Problem | Fix |
 |---|---|
 | Company doesn't exist in Enginy yet | Create it with `bulk_create_companies` before attempting `get_a_single_company` |
-| `SCRAPE_COMPANY_FROM_LINKEDIN` fails — no LinkedIn URL | Run `COMPANY_LINKEDIN_FROM_NAME` first to discover it |
-| Fields still missing after a scrape | Check `get_actions_run_status` — the run may still be PROCESSING/QUEUED; re-fetch after it completes |
+| Fields still missing after enrichment | Check `get_actions_run_status` — the run may still be PROCESSING/QUEUED; re-fetch after it completes |
 | User wants to skip credit confirmation | Explain the run is billable — always check `get_credit_balance` first regardless of urgency |
 | Need this analysis to run automatically for every new company | Turn it into a company AI variable (`create_an_ai_variable`) and run via `FILL_COMPANY_WITH_SMART_FIELDS` instead of manual runs |
 

@@ -1,8 +1,8 @@
 {
   "name": "enginy",
   "displayName": "Enginy",
-  "version": "1.0.1",
-  "description": "Find and reach B2B contacts. Build targeted lead lists, enrich contacts, write outreach, launch campaigns, handle replies, and analyze results with Enginy.",
+  "version": "1.1.0",
+  "description": "Find and reach B2B contacts. Build targeted lead lists, enrich emails and phones, write email outreach, launch email campaigns, handle replies, and analyze campaign results with Enginy.",
   "author": {
     "name": "Enginy",
     "email": "support@enginy.ai",
@@ -10,6 +10,7 @@
   },
   "homepage": "https://enginy.ai",
   "repository": "https://github.com/Genesy-AI/enginy-claude-plugin",
+  "privacyPolicyUrl": "https://enginy.ai/privacy-policy",
   "license": "UNLICENSED",
   "keywords": [
     "b2b",

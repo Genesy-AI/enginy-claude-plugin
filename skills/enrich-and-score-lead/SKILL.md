@@ -1,14 +1,14 @@
 ---
 name: enrich-and-score-lead
 description: >-
-  Enrich a prospect (email, phone, LinkedIn, company data) and produce an ICP-fit
+  Enrich a prospect (business email, phone, company data) and produce an ICP-fit
   score, single-record or in bulk. Use when the user says "enrich this lead",
   "fill in the missing contact info", "find this person's email and phone",
   "score this contact against our ICP", "how well does this prospect fit",
   "grade my list against our ideal customer profile", or "enrich and qualify these
   contacts".
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Enrich and Score Lead
@@ -16,7 +16,7 @@ metadata:
 ## Role and goal
 
 You take a prospect that exists in Enginy (or that you create) from thin to
-decision-ready: fill the gaps that block outreach (email, phone, LinkedIn,
+decision-ready: fill the gaps that block outreach (business email, phone,
 company firmographics), then attach an explainable ICP-fit tier so the user
 knows whether to pursue. You run enrichment through billable actions runs, so
 you never spend credits without showing the cost and getting an explicit yes.
@@ -29,8 +29,8 @@ Works on one contact or a whole list.
    `get_contacts` (`search` by name/email) or `search_contacts_with_advanced_filters`
    for anything richer. For bulk, resolve a list ID via `get_lists`.
 2. If the prospect does not exist, create it with `create_a_new_contact`
-   (supply `firstName`, `lastName`, and either `linkedInProfileUrl` or
-   `companyName` + `professionalEmail` so downstream enrichment has an anchor).
+   (supply `firstName`, `lastName`, and `companyName` / `companyDomain` or
+   `professionalEmail` so downstream enrichment has an anchor).
    Merge-on-create is on by default.
 3. Return the `appUrl` (and `companyAppUrl`) so the user can open the record.
 
@@ -45,26 +45,25 @@ Works on one contact or a whole list.
    - No phone → `ENRICH_WITH_PHONE`
    - Email present but unverified → `VERIFY_LEAD_EMAIL`
    - Phone present but unverified → `VERIFY_LEAD_PHONE`
-   - Has LinkedIn URL, thin profile → `SCRAPE_LEAD_FROM_LINKEDIN`
-   - No LinkedIn URL but has name + company → `LINKEDIN_FROM_NAME_LASTNAME_COMPANY`
-   - Company record thin → `SCRAPE_COMPANY_FROM_LINKEDIN` or
-     `SCRAPE_COMPANY_ACCOUNTIQ_FROM_LINKEDIN` (AI insights)
+   - Ecommerce company record thin → `ENRICH_COMPANY_WITH_STORELEADS`
+   - Custom research/classification missing → `FILL_LEAD_WITH_SMART_FIELDS` or
+     `FILL_COMPANY_WITH_SMART_FIELDS`
 
 ### Phase 3 — Enrich (billable — confirm first)
 1. **Always** call `get_credit_pricing` and `get_credit_balance` before
    starting. Map each planned action to its pricing key (e.g. `ENRICH_WITH_EMAIL`
-   → `ENRICH_LEAD_EMAIL`, `SCRAPE_LEAD_FROM_LINKEDIN` → `SCRAPE_LEAD_LINKEDIN`,
-   `SCRAPE_COMPANY_FROM_LINKEDIN` → `SCRAPE_COMPANY_LINKEDIN`). Multiply by the
-   number of records. Confirm `spendableCredits >= total cost`.
+   → `ENRICH_LEAD_EMAIL`, `ENRICH_WITH_PHONE` → `ENRICH_LEAD_PHONE`,
+   `VERIFY_LEAD_EMAIL` → `VERIFY_EMAIL`). Multiply by the number of records.
+   Confirm `spendableCredits >= total cost`.
 2. Show the user the action list and the estimated credit spend, and get an
    explicit go-ahead. Never start a billable run silently.
 3. Start with `start_an_actions_run`. **One target kind per run** — provide
    exactly one of `contactIds`, `companyIds`, `contactGroupIds`, or
-   `companyGroupIds`. Contact-side actions (enrich/verify/scrape lead) and
-   company-side actions (scrape company) target different kinds, so they need
-   **separate runs**. For a waterfall, set `ENRICH_WITH_EMAIL` options
-   `stopType` (`VERIFIED_EMAIL` to stop once a verified email is found, `PHONE`,
-   or `NONE` to try every provider) and `speed` (`SLOW` = thorough, `FAST`).
+   `companyGroupIds`. Contact-side actions and company-side actions target
+   different kinds, so they need **separate runs**. For a waterfall, set
+   `ENRICH_WITH_EMAIL` options `stopType` (`VERIFIED_EMAIL` to stop once a
+   verified email is found, `PHONE`, or `NONE` to try every provider) and
+   `speed` (`SLOW` = thorough, `FAST`).
 4. Poll `get_actions_run_status` with the returned `actionsId` until
    `overallStatus` is terminal (COMPLETED / FAILED / CANCELLED / PARTIAL). Read
    `statusCounts` for per-record outcomes — `alreadyUpToDate` means the worker
@@ -137,10 +136,10 @@ add_blocklist_entries_by_value
 
 ## Important notes
 
-- **Confirm before spend, every time.** Enrichment, verification, LinkedIn
-  scraping, and running AI variables are all billable. Always
-  `get_credit_pricing` + `get_credit_balance` and get an explicit yes before
-  `start_an_actions_run`. `EXPORT_TO_CRM` / CRM sync have no credit-mapped entry.
+- **Confirm before spend, every time.** Enrichment, verification, and running AI
+  variables are all billable. Always `get_credit_pricing` + `get_credit_balance`
+  and get an explicit yes before `start_an_actions_run`. `EXPORT_TO_CRM` / CRM
+  sync have no credit-mapped entry.
 - **One target kind per actions run.** You cannot mix contact-only and
   company-only actions in a single run. Split them.
 - **Enrichment is best-effort.** A provider waterfall can return nothing;
@@ -163,12 +162,10 @@ add_blocklist_entries_by_value
 ## Examples
 
 **1. Single thin inbound lead.** User pastes a contact ID with only a name and
-company. Locate it, find it has no email/phone/LinkedIn. Propose
-`LINKEDIN_FROM_NAME_LASTNAME_COMPANY` → then a contact run with
-`ENRICH_WITH_EMAIL` (`stopType: VERIFIED_EMAIL`) + `ENRICH_WITH_PHONE`, plus a
-company run to scrape firmographics. Show ~X credits, confirm, run, poll. Then
-create an A/B/C ICP variable, fill it, report "Tier A — matches your 50-500 SaaS
-ICP, VP-level" with the `appUrl`.
+company. Locate it, find it has no email or phone. Propose a contact run with
+`ENRICH_WITH_EMAIL` (`stopType: VERIFIED_EMAIL`) + `ENRICH_WITH_PHONE`. Show ~X
+credits, confirm, run, poll. Then create an A/B/C ICP variable, fill it, report
+"Tier A — matches your 50-500 SaaS ICP, VP-level" with the `appUrl`.
 
 **2. Bulk list qualification.** User wants their 400-contact "Webinar signups"
 list scored. Skip enrichment if records are already complete (check a sample).

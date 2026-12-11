@@ -37,19 +37,18 @@ Fetch the account-level data. Never ask the user to type numbers they already ha
 1. `get_campaigns` (recent + across statuses — `ACTIVE`, `PENDING`, `DRAFT`, `COMPLETED`) to enumerate the motion. Paginate; capture each campaign's `appUrl`.
 2. `get_campaign_analytics` per campaign over the review window (default: the last quarter, ~90 days — ask if they want a different range). Read only the metric fields the responses actually return.
 3. `get_conversations_analytics` (scoped by `campaignIds`, `dateRange`) for outcome-level data. Use `lastMessageSentBy: CONTACT` as a reply proxy; filter by `conversationTags` for positive/meeting outcomes where the team tags conversations.
-4. `get_identity_performance_metrics` (over the window) to check sender/mailbox health across identities — a weak identity drags every campaign it sends from.
-5. `get_lists` to read list sizes — list breadth is one of the strongest predictors of reply rate (see benchmarks).
+4. `get_lists` to read list sizes — list breadth is one of the strongest predictors of reply rate (see benchmarks).
 
 ### Phase 2 — Diagnose against benchmarks
 
-Verdict the motion as a whole, not campaign-by-campaign (that's what `campaign-performance-analyzer` is for — route there for per-campaign deep dives). Prioritize in this order; if an earlier layer is broken, it dominates:
+Verdict the motion as a whole (team-aggregate view, not per-employee ranking; for per-campaign deep dives route to `campaign-performance-analyzer`). Prioritize in this order; if an earlier layer is broken, it dominates:
 
-1. **Deliverability / identity health** — bounces, open collapse, weak identities. If broken, everything downstream is noise → route to `deliverability-health-check`.
-2. **Reply rate** by channel mix and list size — the metric that matters most.
+1. **Deliverability / mailbox health** — bounces, open collapse. If broken, everything downstream is noise → route to `deliverability-health-check`.
+2. **Reply rate** by list size and step count — the metric that matters most.
 3. **Positive reply / meeting rate** — pipeline quality.
 4. **Coverage** — is the motion concentrated in one campaign, or spread thin across too many?
 
-> The canonical, always-current benchmark home is the **outbound-campaign-architect** skill. Reference it rather than forking numbers. For deep single-campaign diagnosis, defer to **campaign-performance-analyzer**. As working reference points (Enginy platform data, as of 2026): email-only reply ~1.1%, LinkedIn+Email ~4.7%, LinkedIn-first ~5.7%; reply rate decays with list size (6–50 leads ~5.3% → 1,000+ leads ~1.1%); 3 steps is the LinkedIn+Email sweet spot (~7.2%); positive/meeting rate industry average 0.1–0.5%.
+> The canonical, always-current benchmark home is the **outbound-campaign-architect** skill. Reference it rather than forking numbers. For deep single-campaign diagnosis, defer to **campaign-performance-analyzer**. As working reference points (Enginy platform data, as of 2026): reply rate decays with list size (6–50 leads ~5.3% → 1,000+ leads ~1.1%); tighter 2-step email sequences (~1.9%) outperform long 5+ step blasts (~0.7%); positive/meeting rate industry average 0.1–0.5%.
 
 Summarize: what's working, what's leaking, and the single biggest lever for next quarter.
 
@@ -85,7 +84,6 @@ Recommend re-running this review quarterly. Be honest: this is a **manual re-run
 - `get_campaigns`
 - `get_campaign_analytics`
 - `get_conversations_analytics`
-- `get_identity_performance_metrics`
 - `get_lists`
 
 *(Read-only. This skill makes no writes and changes nothing in the account — the output is a plan.)*
@@ -107,13 +105,13 @@ Recommend re-running this review quarterly. Be honest: this is a **manual re-run
 ## Examples
 
 **1. "Do my quarterly outbound review and tell me where to focus next quarter."**
-→ `get_campaigns` (all statuses) → `get_campaign_analytics` per campaign (last 90d) → `get_conversations_analytics` → `get_identity_performance_metrics` → `get_lists`. Finds: 6 campaigns, all email-only, reply ~1.2%, lists mostly 1,000+. Diagnosis: motion is broad + single-channel — the ceiling is structural. Interview surfaces TAM ~2,500 accounts and a real ICP signal (recently hired a Head of RevOps). Plan: objective = 15 meetings/quarter; priority actions = go LinkedIn-first + tighten lists to <200; 90-day = *build* a signal list on the RevOps-hire trigger (`signal-prospector`) + a 3-step LinkedIn+Email sequence (`copywriting-sequence`, `launch-campaign`), *test* one tight sub-ICP, *kill* the two worst email-only campaigns. Recommend re-running next quarter.
+→ `get_campaigns` (all statuses) → `get_campaign_analytics` per campaign (last 90d) → `get_conversations_analytics` → `get_lists`. Finds: 6 campaigns, reply ~1.2%, lists mostly 1,000+ with 5-step sequences. Diagnosis: motion is over-broad and over-sequenced. Interview surfaces TAM ~2,500 accounts and a real ICP signal (recently hired a Head of RevOps). Plan: objective = 15 meetings/quarter; priority actions = tighten lists to <200 + move to concise 2-step email sequences with high-intent call tasks; 90-day = *build* a signal list on the RevOps-hire trigger (`signal-prospector`) + a tight email sequence (`copywriting-sequence`, `launch-campaign`), *test* one new sub-ICP, *kill* the two worst broad-blast campaigns. Recommend re-running next quarter.
 
 **2. "Plan my Q4 outbound."**
-→ Same pull. Identities are healthy, reply rate is fine on small lists but collapses at scale → the lever is list discipline, not copy. Interview reveals the goal is cracking a new vertical. Plan centers the 90-day build on `build-targeted-lead-list` + `icp-definer`/`persona-definer` for the new vertical, with reply-rate-by-list-size KPIs as guardrails.
+→ Same pull. Deliverability is healthy, reply rate is strong on small lists but collapses at scale → the lever is list discipline, not copy. Interview reveals the goal is cracking a new vertical. Plan centers the 90-day build on `build-targeted-lead-list` + `icp-definer`/`persona-definer` for the new vertical, with reply-rate-by-list-size KPIs as guardrails.
 
 **3. "How's my whole outbound doing and what should I stop?"**
-→ Pull + diagnose. `get_identity_performance_metrics` shows one mailbox bouncing hard — flag deliverability first, route to `deliverability-health-check` before any strategy. Kill list: the campaigns running off the bad identity, pending the fix.
+→ Pull + diagnose. `get_campaign_analytics` shows one campaign bouncing hard (>5%) — flag deliverability first, route to `deliverability-health-check` before any strategy. Kill list: the high-bounce campaign until the list is verified and mailbox health recovers.
 
 ---
 
@@ -125,7 +123,6 @@ Recommend re-running this review quarterly. Be honest: this is a **manual re-run
 | Analytics empty or zeroed | Window predates sends, or campaigns just launched | Widen `dateRange`/`startDate`; note low-volume caveats in the plan |
 | No positive/meeting data | Conversations aren't tagged | Use `lastMessageSentBy: CONTACT` as proxy; recommend the user tag meetings + pair with CRM |
 | `get_conversations_analytics` rate-limited (429) | >10 req/min | Batch `campaignIds` into fewer calls; space requests |
-| `get_identity_performance_metrics` 400 | Bad date params | Pass valid ISO `startDate`/`endDate`, `startDate` before `endDate` |
 | Plan feels generic | Phase 3 interview skipped | Ask the TAM + real-ICP + goals questions before writing the plan |
 | Tool rejected for permissions | OAuth re-running / missing read scope | Run `mcp_whoami`; see https://docs.enginy.ai/mcp/security-troubleshooting |
 

@@ -175,8 +175,9 @@ Categorize by type:
 - **Competition** — "we're already using X", "why not just use Y?"
 - **Complexity / Risk** — "worried about change management", "our team won't adopt it"
 
-For each objection: extract verbatim, note how the rep handled it, and rate the
-handling as Effective / Neutral / Missed.
+For each objection: extract verbatim, note which messaging counter-argument was used, and record
+whether the objection stayed open or was resolved (evaluate messaging patterns at the aggregate
+playbook level — never score or rank individual named employees).
 
 ### 4.5 — Feature Requests & Product Gaps
 What did they ask for that doesn't exist (or they didn't know exists)?

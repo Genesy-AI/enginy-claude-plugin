@@ -290,7 +290,7 @@ single-step draft campaign:
 
 - **Voice:** if the user has a voice profile set up (see **voice-profile**), write every draft through it — greeting/sign-off habits, banned phrases, and language rules from the profile override generic defaults.
 
-- **The Human Writing Test — final gate before delivering.** Ask: "Would a real salesperson send this exact message from their personal account, unedited?" If the answer is no, rewrite it. Every first touch clears this test before it goes out.
+- **The Human Writing Test — final gate before delivering.** Ask: "Would a real salesperson send this exact email from their work inbox, unedited?" If the answer is no, rewrite it. Every first touch clears this test before it goes out.
 - **Draft only.** Writes copy and, on request, a *draft* campaign. Never launches, sends, or adds contacts — that's `launch-campaign`.
 - **Credits:** running `create_an_ai_variable` on a list consumes enrichment credits per contact; drafting copy and creating a campaign do not. Warn before running at scale.
 - **Placeholders are workspace-specific** — always confirm via `get_contact_field_metadata`.
