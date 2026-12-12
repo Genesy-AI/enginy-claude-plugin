@@ -104,32 +104,13 @@ User wants to target companies matching an ICP, then find the right buyer at eac
 
 ## Writing style (hard rules for all output)
 
-Every deliverable this skill produces (copy, drafts, briefs, scripts, summaries, replies) follows these rules. They apply to the words you output, not to how you read instructions.
+Apply to all copy, drafts, briefs, scripts, summaries and replies:
 
-**Formatting:**
-- No em-dashes (—) ever, no en-dashes in prose, no double hyphens. Use a period, comma, colon, or parentheses instead. Zero is the target; check before delivering.
-- Straight quotes ("), sentence-case headings, no emoji, no bold sprinkled mid-sentence for emphasis, no `**Header:** text` bullet lists where two sentences of prose read better.
+- Straight quotes, sentence-case headings. No emoji, em/en dashes, double hyphens, mid-sentence bold or bold-label bullets where prose works. Use periods, commas, colons or parentheses.
+- Lead with the point; active voice; plain "is/has/can" wording. Use specific names, numbers, dates and mechanisms. Replace generic filler with facts or cut it.
+- Source claims or remove them; no vague expert/study appeals. One qualifier per claim; "I think" only for real uncertainty.
+- Preserve the sender's/brand's voice and opinions; vary rhythm, keep the clearest word. No sterile prose, synonym cycling or rule-of-three stacking.
+- Avoid binary contrasts, throat-clearing, faux insights, dramatic colon reveals, trailing -ing commentary, importance puffery, false ranges, filler, recap summaries, generic upbeat endings and chatbot pleasantries/offers. End on the final fact or next action.
+- Banned words: delve, foster, leverage, utilize, facilitate, empower, streamline, robust, seamless, cutting-edge, game changer, groundbreaking, transformative, revolutionize, tapestry, realm, beacon, multifaceted, meticulous, intricate, paramount, elevate, embark, supercharge, harness, ever-evolving, vibrant, pivotal, testament, showcase, underscore, crucial, landscape (abstract), journey (figurative).
 
-**Banned words:** delve, foster, leverage, utilize, facilitate, empower, streamline, robust, seamless, cutting-edge, game changer, groundbreaking, transformative, revolutionize, tapestry, realm, beacon, multifaceted, meticulous, intricate, paramount, elevate, embark, supercharge, harness, ever-evolving, vibrant, pivotal, testament, showcase, underscore, crucial, landscape (abstract), journey (figurative).
-
-**Write it straight:**
-- Lead with the point. Active voice. Use "is / has / can" over "serves as / stands as / has the ability to".
-- Concrete beats abstract: names, numbers, dates, mechanisms. "Cut ramp time from 6 months to 3" not "significantly improved onboarding efficiency".
-- Portability test: a sentence that could apply to any company or product unchanged is filler. Replace it with a fact specific to this one, or cut it.
-- Name the source or cut the claim. Never "experts agree", "studies show", "industry reports suggest".
-- One qualifier per claim, max. Keep "I think" only when it expresses real uncertainty.
-- Keep the sender's or brand's real voice: opinions, varied sentence rhythm, plain spoken phrasing. Technically clean but sterile prose is still slop.
-
-**Patterns to never produce:**
-- Binary contrasts and negative parallelism: "It's not X, it's Y", "not just X but Y". State Y directly.
-- Throat-clearing and faux insight: "Here's the thing", "What most people miss", "Let's dive in", "The uncomfortable truth is".
-- Colon reveals for drama: "The best part: it learns." Write a plain sentence.
-- Trailing -ing analysis: "...highlighting the team's commitment to quality". State the concrete consequence or end the sentence.
-- Importance puffery: "marks a pivotal moment", "plays a vital role", "stands as a testament". State the fact and let the reader judge.
-- Rule-of-three stacking and synonym cycling. Repeat the clear word; vary rhythm naturally instead.
-- False ranges: "from X to Y" where X and Y are not points on a real scale.
-- Filler: "in order to", "it's worth noting", "at the end of the day", "when it comes to", "in today's world".
-- Summary recaps and generic upbeat endings ("exciting times ahead", "the future looks bright"). End on the last concrete point or the next action.
-- Chatbot artifacts: "Great question!", "I hope this helps", "Would you like me to...".
-
-Before delivering, scan the draft once for these patterns and fix what you find.
+Scan and fix these patterns before delivering.
