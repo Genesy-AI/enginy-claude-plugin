@@ -1,7 +1,5 @@
 # Enginy for Claude
 
-<img src="./.claude-plugin/icon.png" alt="Enginy logo" width="96" height="96">
-
 Use Enginy's 35 skills to find prospects, enrich business contacts, write outreach, handle replies and review campaign results. You need an Enginy account with MCP enabled by your administrator. Your workspace permissions apply.
 
 ## Business contact data, legal basis and removal
@@ -32,7 +30,7 @@ Once Enginy is available in your Claude directory:
 2. Open the plugin's **Connectors** tab and connect Enginy with your own account through OAuth.
 3. Try an [example request](#example-requests).
 
-The server URL is `https://openapi.enginy.ai/mcp/claude`. The package contains Markdown skills, JSON configuration, and a logo. It has no install scripts, hooks, executables, or embedded credentials.
+The server URL is `https://openapi.enginy.ai/mcp/claude`. The package contains Markdown skills and JSON configuration. It has no install scripts, hooks, executables, or embedded credentials.
 
 In Claude Code, a plugin added on claude.ai syncs automatically, and `/plugin directory` lists available plugins. You can also install from a marketplace when using Claude Code:
 
