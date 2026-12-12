@@ -1,16 +1,10 @@
 ---
 name: copywriting-follow-up
-description: >
-  Writes follow-up cold emails after no reply from a prospect. Use this skill whenever
-  the user wants to follow up on an email that got no response, says "write a follow-up",
-  "they didn't reply, what do I send?", "draft a bump email", "write email 2 or 3 of
-  my sequence", or asks how to re-engage a cold prospect. Works for any industry, any
-  product, any seniority level. Never repeats the first email — always introduces a new
-  angle, new value, or a new lens. Produces one follow-up email per call, calibrated
-  for the position in the sequence. For a full multi-email sequence written from scratch,
-  use copywriting-sequence; use this skill for standalone or ad-hoc follow-ups.
+description: >-
+  Follow up after a prospect goes quiet. Draft a short email that offers a new reason to reply
+  and an easy way to opt out. Check for stop requests first.
 metadata:
-  version: "1.1.3"
+  version: "1.1.4"
 ---
 
 # Copywriting — Follow-Up After No Reply

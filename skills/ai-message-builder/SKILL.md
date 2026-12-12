@@ -1,14 +1,11 @@
 ---
 name: ai-message-builder
-description: >
-  Create AI Messages in Enginy — personalized, AI-written outreach emails generated per
-  contact at send time. Use when asked "create an AI message", "have the AI write the email for
-  each lead", "personalized message per contact in my campaign", or "set up an AI message for my
-  sequence". Handles both Enginy systems: uses the new AI Messages entity where the workspace has
-  the AI split enabled, and falls back automatically to a legacy AI Variable when it doesn't. For
-  stored research facts use ai-research-builder; for reusable copy fragments use ai-snippet-builder.
+description: >-
+  Write a personalized email for each prospect using their company and role. Use AI Messages to
+  generate full emails at send time. Preview an example with missing data and include an
+  unsubscribe option.
 metadata:
-  version: "1.3.2"
+  version: "1.3.3"
 ---
 
 # AI Message Builder — AI-written outreach messages per contact

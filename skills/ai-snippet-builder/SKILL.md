@@ -1,16 +1,10 @@
 ---
 name: ai-snippet-builder
-description: >
-  Create AI Snippets in Enginy — reusable, channel-agnostic AI-generated copy fragments
-  (a personalized opener line, a proof point, a signal reference) computed per contact and
-  embedded inside messages across sequences. Use when asked "create an AI snippet", "reusable
-  personalized line", "one AI-generated sentence I can drop into all my emails", "personalization
-  block for my sequences", or "snippet with a fallback". Handles both Enginy systems: uses the
-  new AI Snippets entity where the workspace has the AI split enabled, and falls back
-  automatically to a legacy AI Variable when it doesn't. For stored research facts use
-  ai-research-builder; for full AI-written messages use ai-message-builder.
+description: >-
+  Personalize one line across a sequence. Create reusable AI snippets for opening lines, proof
+  points or buying signals, with a fallback when a detail is missing.
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
 ---
 
 # AI Snippet Builder — reusable AI copy fragments

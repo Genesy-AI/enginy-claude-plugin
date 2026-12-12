@@ -1,8 +1,10 @@
 ---
 name: deliverability-health-check
-description: Audit sending health across your Enginy identities and mailboxes — pulls bounce rates, sending volume, and campaign-level bounce/open signals, then verdicts each mailbox healthy / warning / at-risk with remediation. Use when asked "check my deliverability", "are my mailboxes healthy", "why are my emails bouncing", "am I landing in spam", "audit my sending health", "is my domain burned", "my open rate crashed", "should I pause this mailbox", "how do I fix bounces", or before scaling send volume. Fetches identities, mailboxes, identity performance metrics, and campaign analytics; recommends volume ramp-downs, list hygiene, and blocklist cleanup.
+description: >-
+  Check sending health across Enginy mailboxes. Review bounce rates and sending patterns, flag
+  risks and decide what to fix first.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Deliverability Health Check

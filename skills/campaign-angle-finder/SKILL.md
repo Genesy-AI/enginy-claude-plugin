@@ -1,15 +1,10 @@
 ---
 name: campaign-angle-finder
-description: >
-  Analyzes a target persona and context to generate 3 distinct campaign angles for
-  outbound sequences. Use this skill whenever the user wants to find the right angle
-  for a campaign, asks "what angle should I use for this persona", "give me campaign
-  ideas for this target", "how should I approach this audience", or provides a target
-  and some context before writing emails. Pulls persona and prospect context directly
-  from Enginy when a real contact or company is named. Always produces exactly 3
-  differentiated angles with rationale, campaign hook, and pain focus for each.
+description: >-
+  Compare three ways to approach the same buyer. Get a distinct opening line, pain point and
+  reason to reach out for each campaign angle.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Campaign Angle Finder

@@ -1,16 +1,10 @@
 ---
 name: gtm-action-thinker
-description: >
-  Brainstorms, challenges, and pushes any GTM idea to its fullest potential — on both
-  the idea itself and its execution — then names the exact Enginy skill/tool path that
-  executes each move. Use this skill whenever the user shares a campaign idea, an
-  outbound angle, a workflow concept, a positioning hypothesis, or any GTM initiative
-  and wants to think it through deeply. Even if they just say "I have an idea", "what
-  do you think about this", "help me think through this campaign", or "is this a good
-  GTM move". Always challenges assumptions, identifies blind spots, and produces a
-  concrete execution plan alongside the creative expansion.
+description: >-
+  Turn a go-to-market idea into a practical experiment. Challenge assumptions, compare options
+  and pick the next action to take in Enginy.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # GTM Action Thinker

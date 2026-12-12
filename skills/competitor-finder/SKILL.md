@@ -1,16 +1,10 @@
 ---
 name: competitor-finder
-description: >
-  Conduct competitive analysis to identify direct and indirect competitors, map their positioning,
-  build a battlecard, and then act on it in Enginy — block competitor accounts from outreach and
-  find companies currently using them for displacement targeting.
-  Use when asked "who are our competitors", "competitive analysis for [company]", "how do we compare to X",
-  "find alternatives to [product]", "competitive positioning", "battlecard", "how to beat [competitor]",
-  "what do competitors offer", "differentiate from X in outreach", "block companies using [competitor]",
-  or "find companies using [competitor] to target".
-  Always use this skill before writing competitive positioning or handling competitor objections.
+description: >-
+  Map direct competitors and alternative ways buyers solve the same problem. Compare
+  positioning and build a sales battlecard using cited evidence.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Competitor Finder — Map the competitive landscape and act on it

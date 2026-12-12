@@ -1,17 +1,10 @@
 ---
 name: niche-data-finder
-description: >
-  Discover 3–5 high-quality, complementary B2B data sources with strong buying intent
-  signals for a specific industry, solution, or target market, then bring the harvested
-  records into Enginy and route them into enrichment and list-building.
-  Use when asked "find data sources for [vertical]", "where can I find companies that
-  [characteristic]", "how do I build a list of [target]", "best sources for [industry]
-  leads", "alternatives to generic prospecting databases", "where to find companies
-  with [signal]", or "data sources for [use case]".
-  Do NOT use for individual contact data, email verification, or CRM/tool functionality
-  questions.
+description: >-
+  Find three to five data sources for a niche audience. Compare coverage, buying signals and
+  how each source complements your current list.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Niche Data Finder — Find where your prospects are hiding

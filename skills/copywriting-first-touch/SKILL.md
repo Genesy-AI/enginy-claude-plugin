@@ -1,16 +1,10 @@
 ---
 name: copywriting-first-touch
-description: >
-  Writes a high-converting first touch cold email — either as a standalone message
-  or as the opening email of a sequence. Use this skill whenever the user wants to
-  write the first email to a cold prospect, says "write me a first email", "draft
-  a cold email", "write my first touch", "how do I open with this prospect", or
-  asks for a single outreach email without prior context. Works for any industry,
-  any product, any seniority level. Always produces one polished first-touch email
-  with subject line, body, and a sequence bridge if needed. For a full multi-email
-  sequence use copywriting-sequence; for a follow-up after no reply use copywriting-follow-up.
+description: >-
+  Draft a first cold email around one verified detail about the buyer, one reason to talk and a
+  simple question. Include a clear unsubscribe option.
 metadata:
-  version: "1.1.3"
+  version: "1.1.4"
 ---
 
 # Copywriting — First Touch Email

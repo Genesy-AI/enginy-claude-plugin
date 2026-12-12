@@ -1,15 +1,10 @@
 ---
 name: persona-definer
-description: >
-  Identify and prioritize buyer personas at the contact level for outbound targeting,
-  then translate the final persona into Enginy AI Finder search criteria mapped to
-  real workspace contact fields.
-  Use when asked "who should I email", "define buyer persona", "what role to target",
-  "who is the decision maker", "who has this pain", "which title to reach out to",
-  "should I target VPs or Directors", or "contact-level targeting".
-  Use AFTER ICP is defined (ICP = which companies, Persona = which person at those companies).
+description: >-
+  Decide who to contact at target accounts. Map buyer roles, job titles and seniority to search
+  filters for your prospect list.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Persona Definer — Who is the actual human buyer

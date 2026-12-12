@@ -1,14 +1,10 @@
 ---
 name: icp-definer
-description: >
-  Define, score, and live-validate narrow Ideal Customer Profiles (ICPs) for outbound
-  targeting, then prove reachability directly in Enginy AI Finder.
-  Use when asked "who should we target", "define ICP", "best customers for X",
-  "outbound targeting", "who gets most value", "segment customers", "narrow audience",
-  "prioritize accounts", "who should we reach out to", or "build me an outbound ICP".
-  Always use this skill before building any list or writing any outreach.
+description: >-
+  Define your ideal customer profile. Compare target segments and check how many companies
+  match each set of filters in AI Finder.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # ICP Definer — Who is going to buy from you

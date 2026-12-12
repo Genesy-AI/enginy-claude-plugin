@@ -1,18 +1,10 @@
 ---
 name: copywriting-sequence
-description: >
-  Writes a complete 3-email outbound sequence, calibrated to the buyer's seniority
-  (VP / Manager / IC). Use this skill whenever the user wants a full cold-email
-  sequence — says "write me a sequence", "draft a 3-email campaign", "write emails
-  for a VP of Sales / a Sales Manager / SDRs", "build outreach copy for [persona]",
-  or provides a target persona and asks for a sequence. First determines buyer
-  seniority (asks if unknown), then produces a full 3-email campaign under strict
-  copywriting rules, with per-tier tone, pain framing, proof, and CTA calibration.
-  For a single standalone email use copywriting-first-touch; for one ad-hoc bump use
-  copywriting-follow-up. Can pull prospect context from Enginy and push the finished
-  sequence into a campaign.
+description: >-
+  Write a three-email sequence tailored to the buyer’s role and seniority. Give each message a
+  different purpose and an unsubscribe option.
 metadata:
-  version: "1.1.3"
+  version: "1.1.4"
 ---
 
 # Copywriting — 3-Email Sequence (seniority-calibrated)

@@ -1,16 +1,10 @@
 ---
 name: quarterly-outbound-review
-description: >
-  Run a strategic, whole-account review of your outbound motion and produce a next-quarter plan.
-  Pulls every recent campaign's performance, conversation outcomes, identity health, and list
-  sizes, diagnoses them against benchmarks, interviews you on TAM and real ICP criteria, then
-  outputs 6–12 month objectives, priority actions, reference KPIs, and a concrete 90-day plan.
-  Use when asked "review my outbound", "quarterly outbound review", "plan next quarter",
-  "how's my whole outbound doing", "build my Q_ outbound plan", "outbound strategy review",
-  "what should I focus on next quarter", or "audit my entire outbound motion". Broader than a
-  single-campaign audit — this is the account-level strategy pass.
+description: >-
+  Review a quarter of outreach across the account. Identify what to keep, change or stop and
+  turn the findings into a 90-day plan.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Quarterly Outbound Review — Diagnose the motion, plan the quarter

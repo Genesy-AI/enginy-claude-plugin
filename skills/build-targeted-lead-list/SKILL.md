@@ -1,15 +1,10 @@
 ---
 name: build-targeted-lead-list
-description: >
-  End-to-end "build me a list of prospects" workflow that executes directly in Enginy AI Finder —
-  from targeting criteria to an imported, optionally enriched list. Use when asked "build me a list",
-  "find me prospects/leads/contacts/companies", "source new accounts", "get me a list of [role] at
-  [company type]", "who should I reach out to", "pull companies matching my ICP", or "find people at
-  companies that [signal]". Also handles querying EXISTING CRM/Enginy data when the user wants records
-  already in the workspace rather than net-new sourcing. Routes to icp-definer, enrich-and-score-lead,
-  and launch-campaign as needed.
+description: >-
+  Find prospects by role, industry, location or buying signal. Search existing records or
+  preview AI Finder matches and estimated credits before importing a list.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Build Targeted Lead List — source prospects end to end in Enginy

@@ -1,17 +1,10 @@
 ---
 name: offer-definer
-description: >
-  Extract every value proposition from a company's materials into a tiered, persona-mapped
-  inventory, then frame the strongest ones into ready-to-use offers at three granularities
-  (one-liner, value proposition, full offer). Use when asked "list my value props",
-  "what value do we provide", "extract our benefits", "summarize our value propositions",
-  "organize our messaging", "what do we offer customers", "how to frame my offer",
-  "what should I say in cold emails", "how to pitch my product", "make my offer clearer",
-  "value proposition for outreach", "how do I explain what we do", "turn features into benefits",
-  or "write a one-liner for my product". Use after ICP and persona are defined, before writing
-  outreach copy.
+description: >-
+  Match each buyer role to the most relevant offer. Extract benefits, proof points and
+  supporting evidence from company materials.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Offer Definer — From raw materials to ready-to-send offers

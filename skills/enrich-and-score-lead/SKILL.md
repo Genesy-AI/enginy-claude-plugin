@@ -1,14 +1,10 @@
 ---
 name: enrich-and-score-lead
 description: >-
-  Enrich a prospect (business email, phone, company data) and produce an ICP-fit
-  score, single-record or in bulk. Use when the user says "enrich this lead",
-  "fill in the missing contact info", "find this person's email and phone",
-  "score this contact against our ICP", "how well does this prospect fit",
-  "grade my list against our ideal customer profile", or "enrich and qualify these
-  contacts".
+  Find missing work emails and phone numbers, verify available details and score prospects
+  against your ideal customer profile. See the evidence and gaps for each match.
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # Enrich and Score Lead

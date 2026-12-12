@@ -1,15 +1,10 @@
 ---
 name: reply-handler
-description: >
-  Pull real replies from the Enginy inbox, classify them, tag the thread, draft the right
-  response per a relationship-first doctrine, and send it only after explicit confirmation.
-  Use when asked "how to reply to this", "they said X what do I say", "handle this objection",
-  "got a response from a prospect", "check my inbox", "handle my replies", "interested reply",
-  "not interested reply", "next step after reply", "competitor objection", "pricing question",
-  or "how do I respond to this email". Always use this skill before writing or
-  sending any reply to a prospect in Enginy.
+description: >-
+  Triage Enginy inbox replies and handle opt-outs first. Draft responses to objections or
+  questions and ask before sending. Use for every prospect reply.
 metadata:
-  version: "1.1.3"
+  version: "1.1.4"
 ---
 
 # Reply Handler — Turn replies into relationships

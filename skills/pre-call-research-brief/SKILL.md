@@ -1,13 +1,10 @@
 ---
 name: pre-call-research-brief
 description: >-
-  Assemble a tight pre-call research brief on a contact and their company before
-  a sales call or meeting. Use when the user says "prep me for my call with X",
-  "build a pre-call brief", "research this prospect before my meeting", "what do
-  I need to know before I talk to this account", "give me talking points for this
-  contact", or "get me ready for the demo with this company".
+  Prepare for a sales call with a short brief on the contact, company and recent signals. Bring
+  relevant questions and flag facts that still need checking.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Pre-Call Research Brief

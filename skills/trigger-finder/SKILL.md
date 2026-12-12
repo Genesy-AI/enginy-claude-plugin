@@ -1,19 +1,10 @@
 ---
 name: trigger-finder
-description: >
-  Buying trigger analysis skill for outbound sales teams. Identifies and interprets
-  trigger events (funding, hiring, tool changes, job changes, LinkedIn activity, M&A, etc.)
-  to help time outreach and sharpen messaging, and states exactly how to act on each
-  trigger through Enginy. Works in two modes:
-  (1) Strategic — given an ICP, recommends the best triggers to activate and the right
-  messaging angle for each; (2) Tactical — given a specific company or signal, explains
-  how to exploit it right now.
-  ALWAYS use this skill when the user mentions signals, triggers, buying intent, "right time
-  to reach out", timing outreach, "they just raised", "they just hired", "they changed jobs",
-  job postings, funding rounds, tech stack changes, LinkedIn activity, or any event-based
-  prospecting. Use it even if the user just says "when should I reach out to X".
+description: >-
+  Choose which buying signals should trigger outreach. Compare timing, evidence and relevance
+  to the buyer before starting a search.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Trigger Finder — Outbound Timing & Signal Interpretation

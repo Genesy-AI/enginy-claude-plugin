@@ -1,15 +1,10 @@
 ---
 name: launch-campaign
-description: >
-  Design a multi-step outbound email, task, or SMS campaign and take it from draft to live in Enginy.
-  Use when asked "launch a campaign", "set up an outreach sequence", "create a campaign in Enginy",
-  "build me an email sequence and run it", "send this sequence to my list", "put these
-  contacts into a campaign", or "activate/start my campaign". Covers sender selection, the supported
-  step model (email, SMS when enabled, conditions, delays, tasks), validation, audience assignment,
-  and activation — never activating without explicit user confirmation. Routes to
-  copywriting-*, outbound-campaign-architect, and campaign-performance-analyzer.
+description: >-
+  Preview a campaign’s audience, exclusions, cost and personalized messages. Build and validate
+  email, call task or consented SMS steps. Check opt-outs and ask before activation.
 metadata:
-  version: "1.1.3"
+  version: "1.1.4"
 ---
 
 # Launch Campaign — design to live in Enginy

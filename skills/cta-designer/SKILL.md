@@ -1,16 +1,10 @@
 ---
 name: cta-designer
-description: >
-  Design personalized, value-based call-to-actions (CTAs) for cold outreach that spark
-  conversations instead of demanding meetings. Use when asked "what CTA should I use",
-  "help me with my call to action", "how to end my email", "what lead magnet should I
-  offer", "how to get a reply", "how to close my cold email", "CTA ideas for outreach",
-  "what should I ask for in my sequence", or any request about how to end an outreach
-  message or what to offer prospects. Always use this skill before writing or finalizing
-  any outreach CTA. This skill replaces generic "book a call" CTAs with Permissionless
-  Value Promises that make prospects respond out of genuine interest, not obligation.
+description: >-
+  Turn a generic meeting request into a specific question a buyer can answer. Compare calls to
+  action for the offer, audience and stage of the conversation.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # CTA Designer — Permissionless Value Promise (PVP)

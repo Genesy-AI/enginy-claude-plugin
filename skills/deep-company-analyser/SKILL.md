@@ -1,15 +1,10 @@
 ---
 name: deep-company-analyser
-description: >
-  Deep-dive customer-voice intelligence — why customers really buy — using an Enginy-first
-  pipeline (existing company data, StoreLeads/AI enrichment) topped up with web
-  research on case studies and reviews, with findings persisted back into Enginy.
-  Use when asked "research my customers", "analyze our ICP", "find customer pain points",
-  "what do customers say about us", "why do people buy from us", "customer insights for [company]",
-  "competitive positioning research", or "find customer language for messaging".
-  Use this BEFORE defining ICP/personas — it reveals what customers actually care about.
+description: >-
+  Discover why customers buy from a company. Compare its claims with customer language in
+  public reviews and other available evidence.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Deep Company Analyser — Understand why customers really buy

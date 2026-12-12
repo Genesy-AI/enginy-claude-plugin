@@ -1,15 +1,10 @@
 ---
 name: outbound-campaign-architect
-description: >
-  Designs high-performance outbound sequences based on ICP, available channels, and benchmark
-  data from Enginy platform campaigns, then builds the sequence into an actual Enginy campaign
-  draft. Use this skill whenever the user wants to build, design, or optimize an outbound
-  sequence, campaign, or cadence — whether they say "create a sequence", "build a campaign",
-  "what steps should I use", "how should I structure my outreach", or "help me reach out to X".
-  Also trigger when the user mentions an ICP + a goal (e.g. "I want to book meetings with VP
-  Sales at Series B SaaS"). Always use this skill before any sequence is written or built.
+description: >-
+  Plan the timing and order of emails and call tasks for a target audience. Set follow-up
+  rules, stop conditions and opt-out checks before building the campaign.
 metadata:
-  version: "1.1.3"
+  version: "1.1.4"
 ---
 
 # Outbound Campaign Architect

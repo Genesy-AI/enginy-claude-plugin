@@ -1,16 +1,10 @@
 ---
 name: pipeline-analysis
-description: >
-  Runs a full team-aggregate sales pipeline analysis — pipeline value, stage conversion, stuck
-  deals, forecast, and sales velocity — starting from your Enginy outreach data and extending into
-  your CRM for deal-stage/revenue analysis. Use this skill whenever the user wants to analyze their
-  pipeline — even if they just say "analyze my pipeline", "how's my pipeline looking", "show me my
-  deals", "analyze my campaign pipeline", or "forecast this month". Works from Enginy campaigns,
-  CSV, HubSpot, or Salesforce. Delivers a markdown analysis by default, with an optional interactive
-  dashboard where the client supports artifacts. Reports team totals only; does not score or rank
-  named employees.
+description: >-
+  Review team pipeline value, conversion by stage and stalled deals. Use CRM data or a supplied
+  export to assess the forecast and suggest next steps.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Pipeline Analysis

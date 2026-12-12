@@ -1,17 +1,10 @@
 ---
 name: market-research-edp
-description: >
-  Comprehensive SaaS market research skill for identifying Existential Data Points (EDPs) —
-  the critical metrics that transform a solution from nice-to-have to must-have — then turning
-  the findings directly into Enginy prospecting lists, AI variables, and outbound angles.
-  Use this skill whenever the user asks to research a SaaS market, identify outbound plays,
-  find pain points for a category, analyze a vertical, or discover urgency triggers for
-  outbound campaigns. Trigger on phrases like "research the [X] market", "find EDPs for [X]",
-  "outbound play for [category]", "analyze [SaaS] market", "what's the pain in [vertical]",
-  or any request to understand a SaaS category for sales/growth purposes.
-  ALWAYS use this skill when the user is doing market research for outbound or sales enablement.
+description: >-
+  Identify measurable signs that a company needs your product. Research a SaaS market and turn
+  these signals into targeting criteria.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # SaaS Market Research — Existential Data Point Discovery

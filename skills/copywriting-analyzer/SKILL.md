@@ -1,17 +1,10 @@
 ---
 name: copywriting-analyzer
-description: >
-  Audits, scores, and rewrites B2B cold emails, LinkedIn messages, and outreach sequences.
-  Runs in two modes: a fast pass/fail checklist (quick pass) or an 11-dimension weighted
-  scorecard with fact-classification (deep score). Use this skill whenever the user shares
-  outreach copy and wants feedback — "refine this email", "clean up my copy", "check this
-  email", "review this sequence", "fix my cold email", "score my outreach", "is this cold
-  email good?", "improve my sequence", or pastes an email/LinkedIn message/sequence with no
-  further instruction. Also use when a campaign is named directly (e.g. "audit my Series B
-  campaign") — pull the live copy from Enginy first. Always produces an audit or scorecard
-  plus a rewritten version of the copy.
+description: >-
+  Audit a cold email or outreach sequence. Score the copy, explain where a buyer might lose
+  interest and rewrite it with a clear way to unsubscribe.
 metadata:
-  version: "1.1.3"
+  version: "1.1.4"
 ---
 
 # Copywriting Analyzer — Quality Audit, Scoring & Rewrite

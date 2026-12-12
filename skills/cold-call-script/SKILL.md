@@ -1,16 +1,10 @@
 ---
 name: cold-call-script
-description: >
-  Generates a structured cold call script from a target description (job title, company
-  type, industry, trigger, etc.). Use this skill whenever the user wants to write a cold
-  call script, says "give me a call script", "how do I open this call", "write me a cold
-  call for [persona]", or describes a target and needs a phone outreach framework.
-  Pulls prospect/company context from Enginy when a real target is named, and can
-  schedule the resulting call as an Enginy task or a campaign step. Always produces a
-  full script following the 6-part framework: opener, permission-based framing, 3 pain
-  hypotheses, discovery questions, mini proof, and meeting ask.
+description: >-
+  Prepare a cold call for a specific role and company. Draft an opener, discovery questions,
+  responses to objections and a clear next step.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Cold Call Script Generator

@@ -1,15 +1,10 @@
 ---
 name: meeting-follow-up
-description: >
-  Draft the follow-up message after a sales meeting, demo, or discovery call from your
-  notes or transcript — a tight recap plus next steps split into "On my side" and "On your
-  side", with zero invented action items. Use when asked "write my follow-up", "send a
-  recap after this call", "post-demo email", "follow up on the meeting", "draft a thank-you
-  after the call", "recap and next steps", "summarize the demo and what's next", or "they
-  want a summary of what we discussed". Pulls the Enginy thread for context when the prospect
-  lives in Enginy, and sends only after explicit confirmation.
+description: >-
+  Turn meeting notes or a sales call transcript into a follow-up email with the decisions,
+  owners and next steps the participants agreed on.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Meeting Follow-up — Recap, then who does what

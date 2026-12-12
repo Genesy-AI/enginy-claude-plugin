@@ -1,16 +1,10 @@
 ---
 name: persona-insights-analysis
-description: >
-  Analyzes sales call transcripts to produce deep, structured persona intelligence reports.
-  Use this skill whenever the user wants to understand their buyers better, extract insights
-  from call recordings, build persona profiles, or analyze patterns across discovery calls —
-  even if they just say "analyze my calls", "what are my buyers saying", "build a persona",
-  "extract insights from transcripts", or share transcripts via CSV upload, pasted text, or
-  a connected call-recording MCP (e.g. Claap, Modjo, Gong, Chorus, Fireflies). Always produces
-  a full persona report with goals, pains, objections, feature requests, verbatims, buying
-  signals, and strategic recommendations.
+description: >-
+  Analyze sales call transcripts for recurring buyer needs, objections and language. Compare
+  themes across personas and show supporting evidence.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Persona Insights Analysis

@@ -1,16 +1,10 @@
 ---
 name: list-builder
-description: >
-  Strategy front-door for prospect lists — translates an ICP/persona into a targeting
-  approach (contacts, companies, or both) and routes execution to build-targeted-lead-list.
-  Use when asked "build me a list", "find me leads", "find me prospects",
-  "how do I find companies to target", "help me build a prospect list",
-  "where do I start to find leads", or any request to identify or compile a list of
-  potential customers.
-  This skill does NOT find leads directly — it decides targeting strategy and hands off
-  execution to build-targeted-lead-list. Always use before build-targeted-lead-list.
+description: >-
+  Plan how to reach a target audience. Translate a buyer profile into search filters and choose
+  data sources before building a list in AI Finder.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # List Builder — Translate your ICP into an Enginy targeting strategy

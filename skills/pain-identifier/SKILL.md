@@ -1,15 +1,10 @@
 ---
 name: pain-identifier
-description: >
-  Identify and prioritize evidence-based pain points a target company likely faces,
-  based on growth signals, tech stack, hiring activity, and industry context — sourced
-  from the company's Enginy record, StoreLeads/AI variable enrichment, and public web research.
-  Use when asked "what are [company]'s pain points", "research pain points for [company]",
-  "why would [company] buy", "what problems does [company] face", "qualify this lead",
-  "account research for [company]", "help me personalize outreach to [company]",
-  or "what signals should I mention in my email to [company]".
+description: >-
+  Prioritize problems a target company may face. Separate observed facts from hypotheses and
+  identify what to ask the buyer next.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Pain Identifier — Uncover what keeps them up at night

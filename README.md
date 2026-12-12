@@ -1,6 +1,20 @@
 # Enginy for Claude
 
-Use Enginy's 35 skills to find prospects, enrich business contacts, write outreach, handle replies and review campaign results. You need an Enginy account with MCP enabled by your administrator. Your workspace permissions apply.
+Find companies showing buying signals, check who to contact and preview the first email each person would receive. Enginy brings 35 sales skills into Claude, from prospect research to campaign reporting.
+
+## Connect and use
+
+1. Open [Enginy in the Claude Directory](https://claude.ai/plugins/id/9bf076b1-bc68-4f9c-b9c8-1a40272875dd%40anthropic-plugin-directory) and choose **Add**.
+2. Under **Connectors**, connect Enginy and sign in with your Enginy account. If Claude shows **Set up in Organization settings**, ask your Claude administrator to enable the connector. Your Enginy workspace must also have MCP access enabled.
+3. Ask Claude to confirm the active workspace and your permissions before making changes.
+
+## Try a campaign preview
+
+> Find SaaS companies in Spain hiring sales reps. Show five sample accounts, explain why each matches and estimate the credits for importing 50 contacts. Stop before importing or spending credits.
+
+> Using the sample, draft a three-email sequence for sales directors. Show how the first email reads with and without a hiring signal. Include an unsubscribe option. Keep everything in chat.
+
+> Which of my active campaigns received the most replies last month? Show reply counts and rates side by side, flag small samples and suggest one change to test.
 
 ## Business contact data, legal basis and removal
 
@@ -21,23 +35,6 @@ Senders must comply with applicable privacy and anti-spam laws, including CAN-SP
 ## Connector scope
 
 The Claude endpoint supports prospecting, enrichment, AI research, CRM sync, email, SMS, call tasks, inbox replies and aggregate analytics. It excludes personal-session social automation and scraping, paired-device messaging and named-employee performance rankings.
-
-## Connect and use
-
-Once Enginy is available in your Claude directory:
-
-1. Add Enginy from **Customize > Plugins**.
-2. Open the plugin's **Connectors** tab and connect Enginy with your own account through OAuth.
-3. Try an [example request](#example-requests).
-
-The plugin connects to the dedicated Enginy service for Claude and contains only Markdown skills and JSON configuration.
-
-## Example requests
-
-- Find Series B SaaS companies hiring SDRs and organize them into a list.
-- Enrich my newest contacts with verified business emails and phone numbers.
-- Draft a three-email sequence for my target persona and save it as a draft campaign.
-- Give me a performance summary of my active campaigns.
 
 ## Permissions, actions, and confirmation rules
 

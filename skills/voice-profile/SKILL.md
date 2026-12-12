@@ -1,16 +1,10 @@
 ---
 name: voice-profile
-description: >
-  Set up a personal writing-voice profile that every other message-producing skill writes
-  through, so AI-assisted outreach sounds like one consistent person instead of a committee of
-  drafts. Interviews you (or analyzes a few real messages you paste), then generates a compact
-  voice spec you save as your own skill. Use when asked "set up my voice", "create my voice
-  profile", "make the AI write like me", "capture my writing style", "why does my outreach
-  sound like AI", "make my emails sound like me", "define my tone of voice", or "train the
-  copywriting skills on how I write". Foundation for copywriting-sequence, copywriting-first-touch,
-  copywriting-follow-up, meeting-follow-up, and reply-handler.
+description: >-
+  Capture your writing style from sample messages. Define tone, vocabulary and phrasing that
+  Claude can reuse in your sales emails and replies.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Voice Profile — Make every AI draft sound like one person

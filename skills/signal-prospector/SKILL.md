@@ -1,14 +1,10 @@
 ---
 name: signal-prospector
 description: >-
-  Find companies showing buying signals (hiring, tech adoption, funding) and reach
-  their decision-makers with signal-aware outreach. Use when the user says "find
-  companies that are hiring for X", "find accounts using [technology]", "find
-  recently funded companies", "who's showing buying signals in my market",
-  "build a list off a trigger event", or "find companies expanding and get me the
-  right person to contact".
+  Find companies that recently raised funding, hired for a role or adopted a technology.
+  Identify relevant buyers and preview matching accounts before import.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Signal Prospector
