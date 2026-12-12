@@ -19,7 +19,7 @@ Use `preview_an_ai_finder_search` and `fetch_results_from_an_ai_finder_preview`.
 
 Pass qualifying accounts to build-targeted-lead-list. Find target roles via CONTACT_DATABASE or AUTO constrained to the domains. Respect the remaining import cap. Offer separate enrichment only where needed. For repeated runs inspect get_workflows and confirm scope and cost before run_workflow. Return linked records, dated evidence and a cautious angle. Honor suppressions.
 
-Respect all opt-outs. For a data removal request, direct the person to the data removal form in the plugin README. Verify the customer has a lawful basis before processing contacts.
+Respect all opt-outs. For a data removal request, direct the person to Enginy's public Data Opt-Out form. Verify the customer has a lawful basis before processing contacts.
 
 Before spending credits, check `get_credit_pricing` and `get_credit_balance`. Confirm the count and expected cost with the user for each run.
 

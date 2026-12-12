@@ -8,7 +8,7 @@ AI Finder searches Enginy's contact and company databases, Crunchbase, StoreLead
 
 Under the [Data Processing Agreement](https://www.enginy.ai/dpa), Enginy holds and processes workspace contacts on the customer's documented instructions. The customer is the controller and must establish a lawful basis for holding each contact's data, such as consent or legitimate interests under GDPR Article 6(1)(f) where necessary and justified after balancing the person's rights. Enginy's [Privacy policy](https://enginy.ai/privacy-policy) cites legitimate interest for its own commercial communications. Customers must assess their own outreach separately.
 
-**Listed in Enginy?** Request removal across workspaces at <https://www.enginy.ai/opt-out>. To object or request erasure, email <hello@enginy.ai> with enough information to identify your record. For data held by a specific sender, you can also contact that sender directly.
+**Listed in Enginy?** Use the [Enginy opt-out form](https://www.enginy.ai/opt-out) to request removal of your data across workspaces. Enter your email address so Enginy can identify your record. For data held by a specific sender, you can also contact that sender directly.
 
 ## Cold outreach and opt-outs
 
@@ -30,7 +30,7 @@ Once Enginy is available in your Claude directory:
 2. Open the plugin's **Connectors** tab and connect Enginy with your own account through OAuth.
 3. Try an [example request](#example-requests).
 
-The plugin connects to [Enginy for Claude](https://openapi.enginy.ai/mcp/claude) and contains only Markdown skills and JSON configuration.
+The plugin connects to the dedicated Enginy service for Claude and contains only Markdown skills and JSON configuration.
 
 ## Example requests
 
@@ -60,7 +60,7 @@ Only the Enginy connector is bundled. Some skills can optionally use additional 
 
 - HubSpot or Salesforce connectors for deal-stage, forecast, and team-aggregate pipeline analysis (or user-supplied CSV files).
 - Claap, Modjo, Gong, Chorus, Fireflies, or another connected call-recording service for requested call-transcript analysis (or user-pasted transcripts).
-- Claude's web-search and browsing tools for public company websites, press releases, job boards, public software reviews (such as G2 or Capterra), case studies, and user-supplied URLs. Search queries and requested URLs are sent to the selected web tools and destinations.
+- Claude's web-search and browsing tools for public company websites, press releases, job boards, public software reviews (such as G2 or Capterra), case studies, and user-supplied pages. Search queries and requested page addresses are sent to the selected web tools and destinations.
 
 These optional services require separate connections and permissions. Their own privacy policies apply. You can supply data directly when an optional connector is unavailable.
 

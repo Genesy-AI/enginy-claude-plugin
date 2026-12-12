@@ -1,12 +1,10 @@
 {
   "name": "enginy",
   "displayName": "Enginy",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "description": "Find and enrich B2B contacts with Enginy. Include an unsubscribe option in every cold email. Honor opt-outs by pausing outreach and blocklisting the address. SMS supports STOP.",
   "author": {
-    "name": "Enginy",
-    "email": "support@enginy.ai",
-    "url": "https://enginy.ai"
+    "name": "Enginy"
   },
   "homepage": "https://enginy.ai",
   "repository": "https://github.com/Genesy-AI/enginy-claude-plugin",
