@@ -21,7 +21,7 @@ Confirm contact or company, roles, geography, size, industry, exclusions, total 
 3. On approval, resolve get_lists by type or `create_a_list` once. Use `import_an_ai_finder_preview` with listId, previewId and maxCount limited to the remaining target across all segments. Track already imported records, duplicates and suppressions. Never spend the full target again for a top-up.
 4. Poll `get_actions_run_status` where returned. Verify final list membership, report shortfalls and return the list link. Offer separately priced enrichment. Where `open_enginy_workspace` is available, show the prospects preview to review before import.
 
-Respect all opt-outs. For a data removal request, direct the person to https://www.enginy.ai/opt-out. Verify the customer has a lawful basis before processing contacts.
+Respect all opt-outs. For a data removal request, direct the person to the data removal form in the plugin README. Verify the customer has a lawful basis before processing contacts.
 
 Before spending credits, check `get_credit_pricing` and `get_credit_balance`. Confirm the count and expected cost with the user for each run.
 

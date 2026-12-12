@@ -1,7 +1,7 @@
 {
   "name": "enginy",
   "displayName": "Enginy",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "Find and enrich B2B contacts with Enginy. Include an unsubscribe option in every cold email. Honor opt-outs by pausing outreach and blocklisting the address. SMS supports STOP.",
   "author": {
     "name": "Enginy",
@@ -21,6 +21,5 @@
     "enrichment",
     "campaigns"
   ],
-  "skills": "./skills/",
-  "mcpServers": "./.mcp.json"
+  "skills": "./skills/"
 }

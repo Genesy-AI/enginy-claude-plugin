@@ -30,13 +30,7 @@ Once Enginy is available in your Claude directory:
 2. Open the plugin's **Connectors** tab and connect Enginy with your own account through OAuth.
 3. Try an [example request](#example-requests).
 
-The server URL is `https://openapi.enginy.ai/mcp/claude`. The package contains Markdown skills and JSON configuration. It has no install scripts, hooks, executables, or embedded credentials.
-
-In Claude Code, a plugin added on claude.ai syncs automatically, and `/plugin directory` lists available plugins. You can also install from a marketplace when using Claude Code:
-
-```text
-/plugin install enginy --marketplace Genesy-AI/enginy-claude-plugin
-```
+The plugin connects to [Enginy for Claude](https://openapi.enginy.ai/mcp/claude) and contains only Markdown skills and JSON configuration.
 
 ## Example requests
 
@@ -68,7 +62,7 @@ Only the Enginy connector is bundled. Some skills can optionally use additional 
 - Claap, Modjo, Gong, Chorus, Fireflies, or another connected call-recording service for requested call-transcript analysis (or user-pasted transcripts).
 - Claude's web-search and browsing tools for public company websites, press releases, job boards, public software reviews (such as G2 or Capterra), case studies, and user-supplied URLs. Search queries and requested URLs are sent to the selected web tools and destinations.
 
-These optional services are not installed, authenticated, or granted access by this plugin. They require your own tools and permissions, and their own privacy policies apply. You can supply data directly when an optional connector is unavailable.
+These optional services require separate connections and permissions. Their own privacy policies apply. You can supply data directly when an optional connector is unavailable.
 
 Some analysis skills can optionally produce a client-rendered interactive dashboard when requested and supported by your Claude client. Structured Markdown reports are the default.
 

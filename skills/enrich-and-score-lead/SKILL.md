@@ -19,7 +19,7 @@ Resolve the target with `get_a_single_contact`, get_contacts, `search_contacts_w
 2. Confirm ICP criteria first. Use ai-research-builder to separate evidence such as industry, company size, timing and technology from a final oneOf tier. Request provideExplanation. Test on a varied sample, including missing fields, before pricing a full run. Score prospect fit only.
 3. Return a table with evidence, confidence, remaining gaps, tier and recommended next step. Offer to organize eligible contacts into lists. A poor fit alone never authorizes blocking or deletion. Return relevant record and list links.
 
-Respect all opt-outs. For a data removal request, direct the person to https://www.enginy.ai/opt-out. Verify the customer has a lawful basis before processing contacts.
+Respect all opt-outs. For a data removal request, direct the person to the data removal form in the plugin README. Verify the customer has a lawful basis before processing contacts.
 
 Before spending credits, check `get_credit_pricing` and `get_credit_balance`. Confirm the count and expected cost with the user for each run.
 
