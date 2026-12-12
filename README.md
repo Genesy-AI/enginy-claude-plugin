@@ -4,7 +4,7 @@ Find companies showing buying signals, check who to contact and preview the firs
 
 ## Connect and use
 
-1. Open [Enginy in the Claude Directory](https://claude.ai/plugins/id/9bf076b1-bc68-4f9c-b9c8-1a40272875dd%40anthropic-plugin-directory) and choose **Add**.
+1. Search the Claude Directory for **Enginy**, open **Connector & skills** and choose **Add**.
 2. Under **Connectors**, connect Enginy and sign in with your Enginy account. If Claude shows **Set up in Organization settings**, ask your Claude administrator to enable the connector. Your Enginy workspace must also have MCP access enabled.
 3. Ask Claude to confirm the active workspace and your permissions before making changes.
 
