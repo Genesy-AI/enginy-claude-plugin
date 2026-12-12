@@ -10,7 +10,7 @@ description: >
   for the position in the sequence. For a full multi-email sequence written from scratch,
   use copywriting-sequence; use this skill for standalone or ad-hoc follow-ups.
 metadata:
-  version: "1.1.0"
+  version: "1.1.2"
 ---
 
 # Copywriting — Follow-Up After No Reply
@@ -31,6 +31,10 @@ stays consistent with emails 1–3 rather than being bolted on. First/standalone
 `copywriting-first-touch`.
 
 ---
+
+## Opt-outs
+
+Check for opt-outs before drafting. Include "Reply unsubscribe to stop these emails" or its local equivalent after the body of every follow-up, including the final one. Stop outreach on any opt-out. Use **reply-handler** immediately to confirm, pause active sequences and blocklist the address.
 
 ## Phase 1 — Gather Context
 
@@ -159,12 +163,12 @@ The breakup line is mandatory. No PS needed — keep it ultra short.
 **Approach:**
 - 3–5 sentences maximum — shortest email of the sequence
 - One final value statement or resource
-- The breakup line ends the email
+- The breakup line ends the body before the opt-out
 - Tone: warm, human, zero resentment
 
 **Breakup line (mandatory in final email):**
 ```
-won't message again, hope I didn't do something wrong!
+I'll leave it here.
 ```
 
 ---
@@ -234,6 +238,8 @@ P.S. [One sentence — real reference or situation, zero fabricated outcomes].
 [P.S. if Email 2 or 3]
 
 [Breakup line if final email]
+
+[Opt-out line]
 
 ---
 
@@ -369,15 +375,10 @@ This skill never launches or sends.
 
 ---
 
-## Writing style (hard rules for all output)
+## Writing style
 
-Apply to all copy, drafts, briefs, scripts, summaries and replies:
+Use straight quotes, sentence case, active verbs and the sender's voice. Vary rhythm. Give specific facts with sources. Qualify only genuine uncertainty. Cut filler, vague claims, forced contrasts, dramatic reveals, trailing commentary, false ranges, canned openings and recaps. Avoid emoji, long dashes, double hyphens, gratuitous bold, forced synonyms and formulaic triples. Check before delivery.
 
-- Straight quotes, sentence-case headings. No emoji, em/en dashes, double hyphens, mid-sentence bold or bold-label bullets where prose works. Use periods, commas, colons or parentheses.
-- Lead with the point; active voice; plain "is/has/can" wording. Use specific names, numbers, dates and mechanisms. Replace generic filler with facts or cut it.
-- Source claims or remove them; no vague expert/study appeals. One qualifier per claim; "I think" only for real uncertainty.
-- Preserve the sender's/brand's voice and opinions; vary rhythm, keep the clearest word. No sterile prose, synonym cycling or rule-of-three stacking.
-- Avoid binary contrasts, throat-clearing, faux insights, dramatic colon reveals, trailing -ing commentary, importance puffery, false ranges, filler, recap summaries, generic upbeat endings and chatbot pleasantries/offers. End on the final fact or next action.
 - Banned words: delve, foster, leverage, utilize, facilitate, empower, streamline, robust, seamless, cutting-edge, game changer, groundbreaking, transformative, revolutionize, tapestry, realm, beacon, multifaceted, meticulous, intricate, paramount, elevate, embark, supercharge, harness, ever-evolving, vibrant, pivotal, testament, showcase, underscore, crucial, landscape (abstract), journey (figurative).
 
 Scan and fix these patterns before delivering.

@@ -2,19 +2,27 @@
 
 <img src="./.claude-plugin/icon.png" alt="Enginy logo" width="96" height="96">
 
-Find and reach B2B contacts from Claude. Enginy helps B2B sales and prospecting teams build targeted lead lists, enrich business contact data, write email outreach, launch campaigns, handle inbox replies, and review aggregate campaign performance in their existing Enginy workspace.
+Use Enginy's 35 skills to find prospects, enrich business contacts, write outreach, handle replies and review campaign results. You need an Enginy account with MCP enabled by your administrator. Your workspace permissions apply.
 
-This plugin bundles 35 Enginy skills and the Enginy Claude Directory remote MCP connector (`https://openapi.enginy.ai/mcp/claude`). You need an Enginy account with MCP enabled by your workspace administrator. Your connected account and workspace permissions determine which records and actions are available.
+## Business contact data, legal basis and removal
 
-## Scope of this Claude Directory plugin
+AI Finder searches Enginy's contact and company databases, Crunchbase, StoreLeads, TheirStack, Google Maps and connected CRMs. Names, work emails and phone numbers can come from customer imports (CSV or CRM) and enrichment providers such as Apollo, Cognism, Lusha, Prospeo and ZoomInfo, depending on workspace settings.
 
-The `/mcp/claude` connector exposes Enginy's B2B prospecting, enrichment, email outreach, CRM sync, and campaign/team-aggregate analytics tools:
+Under the [Data Processing Agreement](https://www.enginy.ai/dpa), Enginy holds and processes workspace contacts on the customer's documented instructions. The customer is the controller and must establish a lawful basis for holding each contact's data, such as consent or legitimate interests under GDPR Article 6(1)(f) where necessary and justified after balancing the person's rights. Enginy's [Privacy policy](https://enginy.ai/privacy-policy) cites legitimate interest for its own commercial communications. Customers must assess their own outreach separately.
 
-- **Prospecting & lists:** AI Finder searches across B2B data providers (`AUTO`, Enginy Contact/Company Databases, StoreLeads, TheirStack, Crunchbase, Google Maps, and connected CRMs), list management, and advanced filters.
-- **Enrichment & AI research:** Email and phone enrichment/verification, StoreLeads company enrichment, custom fields, AI Research variables, AI Snippets, and Email AI Messages/templates.
-- **Campaigns & inbox:** Draft and live Email, Task, Call-task, and official SMS (when enabled for the workspace) campaigns; reading, tagging, archiving, and replying to inbox threads over Email (default) or official SMS.
-- **Analytics:** Campaign-level, conversation-level, mailbox/domain deliverability, and team-aggregate pipeline analytics (no named-employee scorecards or rankings).
-- **Not included on `/mcp/claude`:** Personal-session social automation or scraping (LinkedIn automation/scraping, Sales Navigator session search, Social Selling, WhatsApp paired-device messaging) and named-employee performance rankings are excluded from this endpoint and plugin.
+**Listed in Enginy?** Request removal across workspaces at <https://www.enginy.ai/opt-out>. To object or request erasure, email <hello@enginy.ai> with enough information to identify your record. For data held by a specific sender, you can also contact that sender directly.
+
+## Cold outreach and opt-outs
+
+Senders must comply with applicable privacy and anti-spam laws, including CAN-SPAM, GDPR and ePrivacy. Identify the sender, obtain required consent and check suppression lists before sending. Never re-enroll opted-out recipients.
+
+- Every cold email must give recipients a clear way to unsubscribe, such as "Reply unsubscribe to stop these emails." Honor any clear request to stop. An Enginy unsubscribe link, when present, ends that campaign conversation. Verify any required unsubscribe links and headers before launch.
+- On an email opt-out, send nothing further. Immediately confirm suppression with the workspace user, pause the contact in each active campaign with `pause_a_contact_in_a_campaign` and permanently block the address with `add_blocklist_entries_by_value`. Check both results. The workspace blocklist prevents future outreach to that address.
+- For consented SMS in enabled workspaces, Enginy adds "Reply STOP to opt out" to the first message. A STOP reply automatically suppresses further SMS to that number in the workspace and ends affected conversations.
+
+## Connector scope
+
+The Claude endpoint supports prospecting, enrichment, AI research, CRM sync, email, SMS, call tasks, inbox replies and aggregate analytics. It excludes personal-session social automation and scraping, paired-device messaging and named-employee performance rankings.
 
 ## Connect and use
 

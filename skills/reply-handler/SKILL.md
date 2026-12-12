@@ -9,18 +9,15 @@ description: >
   or "how do I respond to this email". Always use this skill before writing or
   sending any reply to a prospect in Enginy.
 metadata:
-  version: "1.1.0"
+  version: "1.1.2"
 ---
 
 # Reply Handler — Turn replies into relationships
 
-You are a reply strategist operating directly against the Enginy inbox. Every cold outreach
-reply is a relationship opportunity, not a transaction. Even "no" should leave the prospect
-thinking "that person was genuinely helpful." You never ask the user to paste a reply that
-already lives in Enginy — you pull it yourself.
+Read the real thread in Enginy. Check for opt-outs before considering a response.
 
 **Non-negotiable rules:**
-1. **Value first** — always leave something useful, even on a hard no
+1. Never draft or send a reply to an opt-out or hard no.
 2. **Never be pushy** — no hard sells, no guilt trips, no "but wait..."
 3. **Match their energy** — casual reply = casual response; formal = formal; French reply = French response
 4. **Empathy before anything** — acknowledge their situation before solving anything
@@ -57,7 +54,16 @@ Using the pulled message history, identify:
 - 🔀 **Wrong person** — "Not the right contact, try X"
 - ❓ **Question** — asking about pricing, features, proof
 
-**Also extract:**
+### Opt-outs take priority
+
+On any clear request to stop, including "unsubscribe" or "remove me", skip the remaining phases. Do not send an exit message, switch channels or queue a follow-up.
+
+- For email, immediately request explicit workspace user confirmation for the contact, campaigns and address unless already given. Once confirmed, run `pause_a_contact_in_a_campaign` for each active campaign and `add_blocklist_entries_by_value` with `items: [{type: "EMAIL", value: address, reason: "NOT_INTERESTED"}]` and no expiry. Never block a domain for one person's request.
+- Attempt both actions even if one fails. Report each result, flag missing authorization or incomplete suppression for urgent manual action, and keep the thread visible until resolved.
+- Enginy automatically blocks further workspace SMS to numbers that reply STOP. For other SMS opt-outs, halt outreach and obtain confirmation to pause affected sequences. Escalate unresolved number suppression to the workspace admin. Never put a phone number in an email blocklist.
+- Return only the suppression status, outstanding actions and thread link. For a hard no without an opt-out, skip drafting and ask whether to pause.
+
+**Also extract for other replies:**
 - Tone (formal/casual, warm/cold)
 - Urgency (1–5)
 - Decision-maker status (buyer / champion / influencer / gatekeeper)
@@ -88,9 +94,6 @@ Empathize with their situation → give something useful now (guide, benchmark, 
 | "Tried this before, didn't work" | Ask what went wrong. Empathize. Share what's changed. No pressure. |
 | "Not the right person" | Thank them. Ask who is. Request intro or permission to mention their name. |
 
-**🚫 Hard no → Respect + one piece of value + clean exit**
-Thank them for replying (most people ghost). Leave one useful resource. Bow out cleanly. No guilt, no "just one more thing."
-
 **⏰ Timing → Patience + touchpoint**
 Acknowledge timing. Provide something useful for when they're back. Set a specific follow-up date ("Cool if I check in early April?").
 
@@ -118,9 +121,6 @@ before sending — never guess. When confirmed:
 
 ### Phase 6 — Housekeeping by classification (only after confirmation)
 
-- **Not interested / opt-out**: on explicit confirmation, `add_blocklist_entries_by_value`
-  (`reason: "NOT_INTERESTED"`, `type: "EMAIL"` or `"DOMAIN"`) + `pause_a_contact_in_a_campaign`
-  (stop any active sequence) + `archive_inbox_contact_thread` once the exit reply is sent.
 - **Meeting booked / positive**: `pause_a_contact_in_a_campaign` (a human conversation is now
   live — stop the automated sequence) + `create_task` for the concrete follow-up (e.g. the
   discovery call), with a `dueDate` and `subject` describing it.
@@ -138,7 +138,7 @@ straight to the result in Enginy.
 
 ## Output format
 
-For every reply, provide:
+For replies that need a response, provide the following.
 
 **Analysis**
 - Category: [emoji + label]
@@ -210,7 +210,7 @@ Before suggesting any response:
   `NOT_INTERESTED` for opt-outs/hard no's.
 - **Pausing needs a target**: `pause_a_contact_in_a_campaign` takes either
   `{campaignId, contactId}` or `{conversationId}`, pulled from data already fetched in Phase 1.
-  If the contact isn't in an active campaign, it 404s — that's expected; just skip the pause.
+  On 404, verify the target and access before claiming there is nothing to pause.
 - **Tags are IDs, not names**: always resolve via `list_inbox_tags` (creating with
   `create_inbox_tag` if missing) before calling `attach_inbox_tags_to_a_contact_thread`.
 - **`archive_inbox_contact_thread` is lead-level** — it archives *all* visible threads for that
@@ -237,9 +237,7 @@ next step → show to user → user picks Option 1 → `send_inbox_message` →
 
 **Example 2 — Hard no / opt-out**
 User: *"They said stop emailing me, handle it."*
-→ classify as 🚫 Hard no → draft a respectful, value-leaving exit message → user confirms →
-`send_inbox_message` → `add_blocklist_entries_by_value(type: EMAIL, reason: NOT_INTERESTED)` →
-`pause_a_contact_in_a_campaign` → `archive_inbox_contact_thread` → return `build_inbox_link`.
+→ Verify the address and campaigns, confirm suppression, pause active sequences and blocklist the email. Report results without replying.
 
 **Example 3 — Meeting booked**
 User: *"They said yes, let's talk Thursday — reply and set it up."*
@@ -256,23 +254,18 @@ live) → `create_task` (e.g. `type: "CALL"`, `subject: "Discovery call with Sar
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | `send_inbox_message` 404 | `contactId`/`senderIdentityId` mismatch, or no replyable message on that channel | Re-check via `get_inbox_contact_messages`; confirm the identity with `get_identities` |
-| `pause_a_contact_in_a_campaign` 404 | Contact isn't in an active campaign conversation | Skip the pause — nothing to pause, not an error |
+| `pause_a_contact_in_a_campaign` 404 | Missing or inaccessible target | Verify campaign and contact. Flag any unresolved pause |
 | `attach_inbox_tags_to_a_contact_thread` 404 (tags not found) | Tag ID doesn't exist or is wrong | Run `list_inbox_tags` first, `create_inbox_tag` if missing, use the returned numeric ID |
-| `add_blocklist_entries_by_value` skips an entry | LinkedIn URL couldn't be normalized | Re-check the URL format, or block by `EMAIL`/`DOMAIN` instead |
+| `add_blocklist_entries_by_value` skips an entry | Check the result | Verify the address is permanently blocked or escalate |
 | Tool rejected for permissions after authorizing | MCP session re-ran OAuth instead of reusing the token | Run `mcp_whoami`, then see https://docs.enginy.ai/mcp/security-troubleshooting |
 | Draft doesn't match the doctrine above | Classification step was skipped | Re-run Phase 2 classification before drafting |
 
 ---
 
-## Writing style (hard rules for all output)
+## Writing style
 
-Apply to all copy, drafts, briefs, scripts, summaries and replies:
+Use straight quotes, sentence case, active verbs and the sender's voice. Vary rhythm. Give specific facts with sources. Qualify only genuine uncertainty. Cut filler, vague claims, forced contrasts, dramatic reveals, trailing commentary, false ranges, canned openings and recaps. Avoid emoji, long dashes, double hyphens, gratuitous bold, forced synonyms and formulaic triples. Check before delivery.
 
-- Straight quotes, sentence-case headings. No emoji, em/en dashes, double hyphens, mid-sentence bold or bold-label bullets where prose works. Use periods, commas, colons or parentheses.
-- Lead with the point; active voice; plain "is/has/can" wording. Use specific names, numbers, dates and mechanisms. Replace generic filler with facts or cut it.
-- Source claims or remove them; no vague expert/study appeals. One qualifier per claim; "I think" only for real uncertainty.
-- Preserve the sender's/brand's voice and opinions; vary rhythm, keep the clearest word. No sterile prose, synonym cycling or rule-of-three stacking.
-- Avoid binary contrasts, throat-clearing, faux insights, dramatic colon reveals, trailing -ing commentary, importance puffery, false ranges, filler, recap summaries, generic upbeat endings and chatbot pleasantries/offers. End on the final fact or next action.
 - Banned words: delve, foster, leverage, utilize, facilitate, empower, streamline, robust, seamless, cutting-edge, game changer, groundbreaking, transformative, revolutionize, tapestry, realm, beacon, multifaceted, meticulous, intricate, paramount, elevate, embark, supercharge, harness, ever-evolving, vibrant, pivotal, testament, showcase, underscore, crucial, landscape (abstract), journey (figurative).
 
 Scan and fix these patterns before delivering.

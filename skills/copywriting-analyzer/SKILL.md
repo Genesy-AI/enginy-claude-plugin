@@ -11,7 +11,7 @@ description: >
   campaign") — pull the live copy from Enginy first. Always produces an audit or scorecard
   plus a rewritten version of the copy.
 metadata:
-  version: "1.1.0"
+  version: "1.1.2"
 ---
 
 # Copywriting Analyzer — Quality Audit, Scoring & Rewrite
@@ -26,6 +26,10 @@ version. You never fabricate facts, metrics, or customer outcomes.
 Always respond in the user's language.
 
 ---
+
+## Opt-outs
+
+In both modes, flag any cold email missing a clear opt-out. Require a working unsubscribe link or a monitored reply option in every rewrite, such as "Reply unsubscribe to stop these emails." Preserve existing opt-outs. Stop outreach on any opt-out. Use **reply-handler** immediately to confirm, pause active sequences and blocklist the address.
 
 ## Phase 1 — Mode Selection
 
@@ -359,15 +363,10 @@ one of the 8 checks — call it out in the summary line, then rewrite all three.
 
 ---
 
-## Writing style (hard rules for all output)
+## Writing style
 
-Apply to all copy, drafts, briefs, scripts, summaries and replies:
+Use straight quotes, sentence case, active verbs and the sender's voice. Vary rhythm. Give specific facts with sources. Qualify only genuine uncertainty. Cut filler, vague claims, forced contrasts, dramatic reveals, trailing commentary, false ranges, canned openings and recaps. Avoid emoji, long dashes, double hyphens, gratuitous bold, forced synonyms and formulaic triples. Check before delivery.
 
-- Straight quotes, sentence-case headings. No emoji, em/en dashes, double hyphens, mid-sentence bold or bold-label bullets where prose works. Use periods, commas, colons or parentheses.
-- Lead with the point; active voice; plain "is/has/can" wording. Use specific names, numbers, dates and mechanisms. Replace generic filler with facts or cut it.
-- Source claims or remove them; no vague expert/study appeals. One qualifier per claim; "I think" only for real uncertainty.
-- Preserve the sender's/brand's voice and opinions; vary rhythm, keep the clearest word. No sterile prose, synonym cycling or rule-of-three stacking.
-- Avoid binary contrasts, throat-clearing, faux insights, dramatic colon reveals, trailing -ing commentary, importance puffery, false ranges, filler, recap summaries, generic upbeat endings and chatbot pleasantries/offers. End on the final fact or next action.
 - Banned words: delve, foster, leverage, utilize, facilitate, empower, streamline, robust, seamless, cutting-edge, game changer, groundbreaking, transformative, revolutionize, tapestry, realm, beacon, multifaceted, meticulous, intricate, paramount, elevate, embark, supercharge, harness, ever-evolving, vibrant, pivotal, testament, showcase, underscore, crucial, landscape (abstract), journey (figurative).
 
 Scan and fix these patterns before delivering.

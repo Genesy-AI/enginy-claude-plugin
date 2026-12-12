@@ -12,7 +12,7 @@ description: >
   copywriting-follow-up. Can pull prospect context from Enginy and push the finished
   sequence into a campaign.
 metadata:
-  version: "1.1.0"
+  version: "1.1.2"
 ---
 
 # Copywriting — 3-Email Sequence (seniority-calibrated)
@@ -31,6 +31,10 @@ step count, timing) before copy → `outbound-campaign-architect`. Campaign angl
 `campaign-angle-finder`.
 
 ---
+
+## Opt-outs
+
+Include a clear opt-out in every cold email, including replies in the same thread. Localize "Reply unsubscribe to stop these emails." Keep it after the body, even in the final email. Stop outreach on any opt-out. Use **reply-handler** immediately to confirm, pause active sequences and blocklist the address.
 
 ## Phase 1 — Determine seniority (do this first)
 
@@ -144,7 +148,7 @@ Email 3 — Tier-specific shift + breakup (see Phase 3 "Email 3 move")
 
 Email 1 names the pain at the tier's altitude. Email 2 diagnoses the *structural cause*
 (not the symptom) and adds a real, non-fabricated reference plus a PS resource. Email 3
-applies the tier's Email-3 move and ends with the breakup line.
+applies the tier's Email-3 move and ends the body with the breakup line.
 
 ### Universal rules (non-negotiable, every email)
 
@@ -190,10 +194,10 @@ P.S. [One sentence, a real company/situation — no fabricated outcome] + [a rea
 [2–3 sentences — develop it briefly, not alarmist]
 [CTA — final, direct]
 [P.S. — resource tied to Email 2's theme]
-won't message again, hope I didn't do something wrong!
+I'll leave it here.
 ```
 
-The breakup line is used verbatim as the last line of Email 3.
+The breakup line is used verbatim before the opt-out in Email 3.
 
 ---
 
@@ -227,15 +231,18 @@ Personalization variables used: [list or "none"]
 
 EMAIL 1  Subject: [word1 word2]
 [body]
+[Opt-out line]
 
 EMAIL 2  Subject: [word1 word2]
 [body]
 P.S. [resource]
+[Opt-out line]
 
 EMAIL 3  Subject: [word1 word2]
 [body]
 P.S. [resource]
-won't message again, hope I didn't do something wrong!
+I'll leave it here.
+[Opt-out line]
 
 ### SEQUENCE NOTES
 - Email 1 tension / Email 2 root cause / Email 3 shift
@@ -317,15 +324,10 @@ friction, peer-to-peer tone, forward-to-manager CTAs, Email 3 makes them the int
 
 ---
 
-## Writing style (hard rules for all output)
+## Writing style
 
-Apply to all copy, drafts, briefs, scripts, summaries and replies:
+Use straight quotes, sentence case, active verbs and the sender's voice. Vary rhythm. Give specific facts with sources. Qualify only genuine uncertainty. Cut filler, vague claims, forced contrasts, dramatic reveals, trailing commentary, false ranges, canned openings and recaps. Avoid emoji, long dashes, double hyphens, gratuitous bold, forced synonyms and formulaic triples. Check before delivery.
 
-- Straight quotes, sentence-case headings. No emoji, em/en dashes, double hyphens, mid-sentence bold or bold-label bullets where prose works. Use periods, commas, colons or parentheses.
-- Lead with the point; active voice; plain "is/has/can" wording. Use specific names, numbers, dates and mechanisms. Replace generic filler with facts or cut it.
-- Source claims or remove them; no vague expert/study appeals. One qualifier per claim; "I think" only for real uncertainty.
-- Preserve the sender's/brand's voice and opinions; vary rhythm, keep the clearest word. No sterile prose, synonym cycling or rule-of-three stacking.
-- Avoid binary contrasts, throat-clearing, faux insights, dramatic colon reveals, trailing -ing commentary, importance puffery, false ranges, filler, recap summaries, generic upbeat endings and chatbot pleasantries/offers. End on the final fact or next action.
 - Banned words: delve, foster, leverage, utilize, facilitate, empower, streamline, robust, seamless, cutting-edge, game changer, groundbreaking, transformative, revolutionize, tapestry, realm, beacon, multifaceted, meticulous, intricate, paramount, elevate, embark, supercharge, harness, ever-evolving, vibrant, pivotal, testament, showcase, underscore, crucial, landscape (abstract), journey (figurative).
 
 Scan and fix these patterns before delivering.

@@ -9,7 +9,7 @@ description: >
   Also trigger when the user mentions an ICP + a goal (e.g. "I want to book meetings with VP
   Sales at Series B SaaS"). Always use this skill before any sequence is written or built.
 metadata:
-  version: "1.1.0"
+  version: "1.1.2"
 ---
 
 # Outbound Campaign Architect
@@ -30,6 +30,10 @@ Enginy comes last.
 > only.
 
 ---
+
+## Opt-outs
+
+Exclude suppressed contacts and end every branch on opt-out. Require a monitored unsubscribe reply or working link in every cold email. For SMS require consent and leave room for Enginy's STOP line. On email opt-out, use **reply-handler** immediately to confirm, pause active sequences and blocklist the address.
 
 ## Instructions
 
@@ -279,15 +283,10 @@ required and added to the `task` step before `validate_campaign`/`create_campaig
 
 ---
 
-## Writing style (hard rules for all output)
+## Writing style
 
-Apply to all copy, drafts, briefs, scripts, summaries and replies:
+Use straight quotes, sentence case, active verbs and the sender's voice. Vary rhythm. Give specific facts with sources. Qualify only genuine uncertainty. Cut filler, vague claims, forced contrasts, dramatic reveals, trailing commentary, false ranges, canned openings and recaps. Avoid emoji, long dashes, double hyphens, gratuitous bold, forced synonyms and formulaic triples. Check before delivery.
 
-- Straight quotes, sentence-case headings. No emoji, em/en dashes, double hyphens, mid-sentence bold or bold-label bullets where prose works. Use periods, commas, colons or parentheses.
-- Lead with the point; active voice; plain "is/has/can" wording. Use specific names, numbers, dates and mechanisms. Replace generic filler with facts or cut it.
-- Source claims or remove them; no vague expert/study appeals. One qualifier per claim; "I think" only for real uncertainty.
-- Preserve the sender's/brand's voice and opinions; vary rhythm, keep the clearest word. No sterile prose, synonym cycling or rule-of-three stacking.
-- Avoid binary contrasts, throat-clearing, faux insights, dramatic colon reveals, trailing -ing commentary, importance puffery, false ranges, filler, recap summaries, generic upbeat endings and chatbot pleasantries/offers. End on the final fact or next action.
 - Banned words: delve, foster, leverage, utilize, facilitate, empower, streamline, robust, seamless, cutting-edge, game changer, groundbreaking, transformative, revolutionize, tapestry, realm, beacon, multifaceted, meticulous, intricate, paramount, elevate, embark, supercharge, harness, ever-evolving, vibrant, pivotal, testament, showcase, underscore, crucial, landscape (abstract), journey (figurative).
 
 Scan and fix these patterns before delivering.

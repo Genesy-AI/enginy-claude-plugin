@@ -8,7 +8,7 @@ description: >
   the AI split enabled, and falls back automatically to a legacy AI Variable when it doesn't. For
   stored research facts use ai-research-builder; for reusable copy fragments use ai-snippet-builder.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # AI Message Builder — AI-written outreach messages per contact
@@ -22,6 +22,10 @@ You are an Enginy AI-message operator. You set up messages that Enginy's AI writ
 Never probe with a throwaway create — just attempt the real creation and branch on the result.
 
 ---
+
+## Opt-outs
+
+Require "Reply unsubscribe to stop these emails" or a localized equivalent in every cold email. Put it in full-message prompts or the fixed footer around fragments. Verify rendered templates and legacy output. On opt-out, stop outreach and use **reply-handler** immediately to confirm, pause active sequences and blocklist the address.
 
 ## Instructions
 
@@ -91,7 +95,7 @@ The prompt that generates the message runs per contact across the whole list, so
 **Missing-data discipline.** A message must never go out with a hole in it. Instruct the prompt: if a personalization input is missing or thin, fall back to a safe generic phrasing rather than emitting an empty slot, a literal token, or "N/A". Spell out the fallback wording in the RULES section (e.g. "if no recent signal is found, open with a role-relevant observation instead"). At list scale, a fraction of contacts will always be missing any given field.
 
 **Prompt hardening.** Across thousands of contacts the model meets thin and adversarial inputs — harden every message prompt:
-- **Refusal prevention.** Instruct the model to *always* return a complete, sendable message in the required format — never a refusal, an apology, or meta-commentary like "I don't have enough information". An off-format output is an unsendable message.
+- Return only the email body for eligible recipients. Keep incomplete or noncompliant output in draft.
 - **Output-language lock.** End with an explicit language instruction ("Write in English") — otherwise the language drifts to match the contact's site/profile and the campaign ships mixed-language copy.
 - **No marketing-language signals.** Forbid treating generic self-promotion on a website ("innovative", "cutting-edge", "AI-powered") as a real personalization hook — it's on every site and produces hollow, obviously-templated lines. Personalize only on concrete, checkable facts.
 
@@ -151,15 +155,10 @@ User: "Write an email where the opener is personalized per lead but the offer an
 
 ---
 
-## Writing style (hard rules for all output)
+## Writing style
 
-Apply to all copy, drafts, briefs, scripts, summaries and replies:
+Use straight quotes, sentence case, active verbs and the sender's voice. Vary rhythm. Give specific facts with sources. Qualify only genuine uncertainty. Cut filler, vague claims, forced contrasts, dramatic reveals, trailing commentary, false ranges, canned openings and recaps. Avoid emoji, long dashes, double hyphens, gratuitous bold, forced synonyms and formulaic triples. Check before delivery.
 
-- Straight quotes, sentence-case headings. No emoji, em/en dashes, double hyphens, mid-sentence bold or bold-label bullets where prose works. Use periods, commas, colons or parentheses.
-- Lead with the point; active voice; plain "is/has/can" wording. Use specific names, numbers, dates and mechanisms. Replace generic filler with facts or cut it.
-- Source claims or remove them; no vague expert/study appeals. One qualifier per claim; "I think" only for real uncertainty.
-- Preserve the sender's/brand's voice and opinions; vary rhythm, keep the clearest word. No sterile prose, synonym cycling or rule-of-three stacking.
-- Avoid binary contrasts, throat-clearing, faux insights, dramatic colon reveals, trailing -ing commentary, importance puffery, false ranges, filler, recap summaries, generic upbeat endings and chatbot pleasantries/offers. End on the final fact or next action.
 - Banned words: delve, foster, leverage, utilize, facilitate, empower, streamline, robust, seamless, cutting-edge, game changer, groundbreaking, transformative, revolutionize, tapestry, realm, beacon, multifaceted, meticulous, intricate, paramount, elevate, embark, supercharge, harness, ever-evolving, vibrant, pivotal, testament, showcase, underscore, crucial, landscape (abstract), journey (figurative).
 
 Scan and fix these patterns before delivering.
