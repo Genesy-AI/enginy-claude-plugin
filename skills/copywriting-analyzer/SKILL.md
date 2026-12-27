@@ -4,7 +4,7 @@ description: >-
   Audit a cold email or outreach sequence. Score the copy, explain where a buyer might lose
   interest and rewrite it with a clear way to unsubscribe.
 metadata:
-  version: "1.1.4"
+  version: "1.2.0"
 ---
 
 # Copywriting Analyzer — Quality Audit, Scoring & Rewrite
@@ -15,7 +15,7 @@ In both modes, flag any cold email missing a clear opt-out. Require a working un
 
 ## Instructions
 
-Use the supplied copy or fetch the correct campaign with get_campaigns and `get_a_single_campaign`. Establish audience, objective, sequence position and voice. Separate email copy from task instructions. Preserve variables and prior consent constraints.
+Use the supplied copy or fetch the correct campaign with list_campaigns and `get_campaign`. Establish audience, objective, sequence position and voice. Separate email copy from task instructions. Preserve variables and prior consent constraints.
 
 Quick pass checks dashes, rhetorical questions, flattery, jargon, self-focused opening, premature meeting requests, length, subject, multiple questions, product-first framing and false precision. Quote each issue and show the fix.
 

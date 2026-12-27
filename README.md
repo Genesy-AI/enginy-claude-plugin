@@ -18,7 +18,7 @@ Find companies showing buying signals, check who to contact and preview the firs
 
 ## Business contact data, legal basis and removal
 
-AI Finder searches Enginy's contact and company databases, Crunchbase, StoreLeads, TheirStack, Google Maps and connected CRMs. Names, work emails and phone numbers can come from customer imports (CSV or CRM) and enrichment providers such as Apollo, Cognism, Lusha, Prospeo and ZoomInfo, depending on workspace settings.
+AI Finder searches Enginy's contact and company databases, StoreLeads, TheirStack, Google Maps, connected CRMs and, in some workspaces, Crunchbase. The sources available depend on the workspace. Names, work emails and phone numbers can come from customer imports (CSV or CRM) and enrichment providers such as Apollo, Cognism, Lusha, Prospeo and ZoomInfo, depending on workspace settings.
 
 Under the [Data Processing Agreement](https://www.enginy.ai/dpa), Enginy holds and processes workspace contacts on the customer's documented instructions. The customer is the controller and must establish a lawful basis for holding each contact's data, such as consent or legitimate interests under GDPR Article 6(1)(f) where necessary and justified after balancing the person's rights. Enginy's [Privacy policy](https://enginy.ai/privacy-policy) cites legitimate interest for its own commercial communications. Customers must assess their own outreach separately.
 
@@ -29,22 +29,26 @@ Under the [Data Processing Agreement](https://www.enginy.ai/dpa), Enginy holds a
 Senders must comply with applicable privacy and anti-spam laws, including CAN-SPAM, GDPR and ePrivacy. Identify the sender, obtain required consent and check suppression lists before sending. Never re-enroll opted-out recipients.
 
 - Every cold email must give recipients a clear way to unsubscribe, such as "Reply unsubscribe to stop these emails." Honor any clear request to stop. An Enginy unsubscribe link, when present, ends that campaign conversation. Verify any required unsubscribe links and headers before launch.
-- On an email opt-out, send nothing further. Immediately confirm suppression with the workspace user, pause the contact in each active campaign with `pause_a_contact_in_a_campaign` and permanently block the address with `add_blocklist_entries_by_value`. Check both results. The workspace blocklist prevents future outreach to that address.
-- For consented SMS in enabled workspaces, Enginy adds "Reply STOP to opt out" to the first message. A STOP reply automatically suppresses further SMS to that number in the workspace and ends affected conversations.
+- Open and click tracking requires that recipients received a privacy notice about it and gave any required consent. Enginy does not send that notice. Claude asks you to confirm both before tracked outreach and before reporting on one person's recorded activity.
+- On an email opt-out, send nothing further. Immediately confirm suppression with the workspace user, pause the contact in each active campaign with `pause_contact_in_campaign` and permanently block the address with `add_blocklist_entries`. Check both results. The workspace blocklist prevents future outreach to that address.
+- For consented SMS in enabled workspaces, Enginy adds "Reply STOP to opt out" to the first message of a conversation. SMS to Australian numbers carries the sending company's name and the STOP line every time. SMS can cost credits per segment. Before an SMS campaign launches for the first time, Claude shows you the full consent statement and records your agreement to it. A STOP reply automatically suppresses further SMS to that number in the workspace and ends affected conversations.
 
 ## Connector scope
 
-The Claude endpoint supports prospecting, enrichment, AI research, CRM sync, email, SMS, call tasks, inbox replies and aggregate analytics. It excludes personal-session social automation and scraping, paired-device messaging and named-employee performance rankings.
+The Claude endpoint supports prospecting, enrichment, AI research, CRM sync, email, SMS, call tasks, inbox replies and drafts, and aggregate analytics. Where the workspace has them, it also supports meetings, notes, CRM deals and running workflows you have published. It excludes personal-session social automation and scraping, paired-device messaging and named-employee performance rankings.
 
 ## Permissions, actions, and confirmation rules
 
-Depending on your workspace role and granted OAuth scopes, Enginy MCP tools can read, create, update, and delete workspace records (contacts, companies, lists, tags, custom fields, AI variables/messages/snippets/templates, tasks, draft campaigns, saved filters, blocklist entries, and webhooks), start credit-consuming AI Finder imports and enrichment/AI runs, activate or pause campaigns, and send Email or official SMS replies to external recipients.
+Depending on your workspace role, enabled features, granted OAuth scopes and the sending permission of this connection, Enginy MCP tools can read, create, update, and delete workspace records (contacts, companies, lists, tags, custom fields, AI variables/messages/snippets/templates, tasks, draft campaigns, saved filters, blocklist entries, and webhooks), start credit-consuming AI Finder imports and enrichment/AI runs, activate or pause campaigns, add contacts to running campaigns, and send Email or official SMS replies to external recipients. Where enabled, they can also start a new email conversation with one contact, book meetings, save notes, log a call made outside Enginy, create or update deals, and publish and run workflows.
+
+Some of these reach other people or systems. A booked meeting can email its guests. Notes, calls, meetings, tasks and deals can sync to your connected CRM. Moving a deal to another stage can start a workflow that contacts people. A workflow run can contact people, write to connected systems and spend credits. Webhooks send workspace data to the address you choose.
 
 Skills instruct Claude to confirm with you before consequential actions:
 
-- **Before spending credits:** Importing AI Finder results, enriching/verifying contacts, and running AI variables check `get_credit_pricing` and `get_credit_balance` and ask for your confirmation first.
-- **Before external communication or campaign activation:** Sending inbox replies (`send_inbox_message`) and activating/pausing campaigns (`update_campaign_status`) require your explicit approval.
-- **Before destructive or suppression changes:** Deleting records or adding entries to the workspace blocklist (`add_blocklist_entries_by_value`) require your explicit confirmation.
+- **Before spending credits:** Importing AI Finder results, enriching/verifying contacts, and running AI variables or workflows check `get_credit_pricing` and `get_credit_balance` and ask for your confirmation first.
+- **Before external communication or campaign changes:** Sending an email or SMS (`send_inbox_message`), activating or pausing campaigns (`update_campaign_status`), adding or restarting contacts in a campaign that can send, booking meetings (`book_meeting`), publishing or running a workflow and creating a webhook require your explicit approval. For a new email to one contact, Claude first shows you the email exactly as it would be sent.
+- **Before automatic AI replies:** They send without anyone reviewing them, so they stay off unless you ask for them and confirm separately.
+- **Before destructive or suppression changes:** Deleting records or adding entries to the workspace blocklist (`add_blocklist_entries`) require your explicit confirmation.
 - **Routine read and draft organization:** Read calls, AI Finder previews, and drafting text do not send messages or spend credits.
 
 ## Data handling and optional services

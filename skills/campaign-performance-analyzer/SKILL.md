@@ -4,12 +4,12 @@ description: >-
   Find where a campaign loses prospects. Compare engagement and replies across steps, identify
   the weakest point and choose what to test next using Enginy campaign data.
 metadata:
-  version: "1.0.2"
+  version: "1.1.0"
 ---
 
 # Campaign Performance Analyzer
 
-Resolve campaigns via get_campaigns and confirm dates, timezone, comparison period and objective. Use `get_campaign_analytics`, per-step analytics where available, `get_conversations_analytics` and `get_a_single_campaign`. Check pagination. Only inspect message samples where needed for the requested diagnosis.
+Resolve campaigns via list_campaigns and confirm dates, timezone, comparison period and objective. Compare up to 20 campaigns in one call with `compare_campaigns`. For a date range use its `period` figures, because the other rates cover the campaign's whole life. `period` leaves SMS out of deliveries but counts SMS replies, so do not quote `period` rates for campaigns with SMS steps. If nothing was sent, say so and stop there. Use `get_campaign_analytics` with `includeSteps: true`, whose step results also cover the whole life, and `get_campaign`. `get_conversation_analytics` groups conversations by their first message and counts later activity, so use it for cohorts. Check pagination. Only inspect message samples where needed for the requested diagnosis.
 
 Compare like cohorts by campaign, audience, channel, sequence length and step. Show sent, delivered, bounced, replied, positive replies and meetings where measured. State denominators and missing tracking. Recompute weighted totals from counts. Distinguish replies from interested replies, people from messages and immature cohorts from completed ones. Treat opens as weak evidence.
 

@@ -4,12 +4,12 @@ description: >-
   Turn a generic meeting request into a specific question a buyer can answer. Compare calls to
   action for the offer, audience and stage of the conversation.
 metadata:
-  version: "1.0.2"
+  version: "1.1.0"
 ---
 
 # CTA Designer — Permissionless Value Promise (PVP)
 
-Establish persona, seniority, pain, offer, evidence, current email and sequence position. Use `get_a_single_contact`, `get_a_single_company` or `get_a_single_campaign` for existing context. Do not promise unavailable assets.
+Establish persona, seniority, pain, offer, evidence, current email and sequence position. Use `get_contact`, `get_company` or `get_campaign` for existing context. Do not promise unavailable assets.
 
 Write five distinct value-based calls to action. Try a relevant example, a short diagnostic, a benchmark, a tailored artifact and a question that tests the buyer's priority. For each, include the exact wording, the value the prospect gets, effort required, proof or preparation needed and best sequence position. Use the user's language. One clear ask per message.
 
